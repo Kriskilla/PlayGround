@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>POOPSHOT! — Arena Arcade</title>
+  <style>
+    :root{--ink:#172514;--cream:#f5efc8;--lime:#d9ff43;--orange:#ff7043;--brown:#6d3d20}
+    *{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9bbb73;font-family:"Trebuchet MS",Arial,sans-serif}
+    body:before{content:"";position:fixed;inset:0;background:linear-gradient(135deg,#b4cf82 25%,transparent 25%) 0 0/48px 48px,linear-gradient(225deg,#a3c276 25%,transparent 25%) 0 0/48px 48px;opacity:.7}
+    #app{position:relative;width:100%;height:100%;display:grid;grid-template-rows:86px 1fr 88px}
+    header{z-index:5;display:flex;align-items:center;justify-content:space-between;padding:10px 22px;border-bottom:4px solid var(--ink);background:var(--cream);box-shadow:0 5px 0 rgba(23,37,20,.12)}
+    .logo{display:flex;align-items:center;gap:10px}.mark{width:58px;height:58px;border:4px solid var(--ink);border-radius:50%;background:var(--lime);display:grid;place-items:center;font-size:34px;transform:rotate(-8deg);box-shadow:3px 3px 0 var(--ink)}
+    .title{font-size:34px;line-height:.75;font-weight:1000;letter-spacing:-3px;color:var(--ink);text-transform:uppercase}.title span{color:var(--orange);-webkit-text-stroke:1px var(--ink)}
+    .stats{display:flex;gap:8px}.stat{min-width:84px;height:58px;border:3px solid var(--ink);border-radius:12px;background:#fff;padding:5px 10px;text-align:center;box-shadow:3px 3px 0 var(--ink)}
+    .stat small{display:block;font-size:10px;font-weight:900;text-transform:uppercase}.stat b{display:block;font-size:25px;line-height:26px;color:var(--brown)}
+    #stage{position:relative;overflow:hidden} canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+    .crosshair{position:absolute;pointer-events:none;width:44px;height:44px;border:3px solid #fff;border-radius:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 0 #172514);z-index:4}.crosshair:before,.crosshair:after{content:"";position:absolute;background:#fff;box-shadow:0 1px 0 #172514}.crosshair:before{width:58px;height:3px;left:-10px;top:18px}.crosshair:after{width:3px;height:58px;left:18px;top:-10px}
+    footer{z-index:6;display:flex;align-items:center;justify-content:center;gap:12px;border-top:4px solid var(--ink);background:var(--cream);padding:8px}
+    .btn{height:58px;border:3px solid var(--ink);border-radius:14px;background:#fff;font-size:18px;font-weight:1000;color:var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;text-transform:uppercase}.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+    #fire{width:190px;background:var(--orange);color:white;font-size:22px}.hint{position:absolute;left:16px;bottom:16px;background:var(--cream);border:3px solid var(--ink);border-radius:12px;padding:8px 12px;font-weight:900;font-size:12px;z-index:5}
+    #overlay{position:absolute;inset:0;z-index:10;display:grid;place-items:center;background:rgba(155,187,115,.35);backdrop-filter:blur(3px)}
+    .card{width:min(430px,calc(100% - 30px));border:5px solid var(--ink);border-radius:22px;background:var(--cream);padding:24px;text-align:center;box-shadow:10px 10px 0 rgba(23,37,20,.45)}
+    .card .bigpoop{font-size:72px;display:block;transform:rotate(-7deg)}.card h1{margin:0;font-size:46px;line-height:.9;text-transform:uppercase}.card h1 span{color:var(--orange)}.card p{font-weight:800}.card button{width:100%;height:64px}.hidden{display:none!important}
+    #combo{position:absolute;right:20px;top:20px;color:var(--orange);font-size:42px;font-weight:1000;-webkit-text-stroke:2px var(--ink);text-shadow:3px 3px 0 var(--cream);transform:rotate(7deg);z-index:5;transition:.1s}.pop{animation:pop .16s}@keyframes pop{50%{transform:scale(1.35) rotate(-5deg)}}
+    @media(max-width:650px){#app{grid-template-rows:72px 1fr 76px}header{padding:7px 10px}.mark{width:48px;height:48px;font-size:28px}.title{font-size:25px}.stats{gap:4px}.stat{min-width:58px;height:50px;padding:3px 5px}.stat b{font-size:20px}.stat small{font-size:8px}footer{padding:6px}.btn{height:52px}.hint{display:none}.card h1{font-size:38px}}
+  </style>
+</head>
+<body>
+<div id="app">
+  <header><div class="logo"><div class="mark">💩</div><div class="title">POOP<br><span>SHOT!</span></div></div><div class="stats"><div class="stat"><small>Puntos</small><b id="score">000</b></div><div class="stat"><small>Tiempo</small><b id="time">45</b></div></div></header>
+  <main id="stage"><canvas id="game"></canvas><div class="crosshair" id="cross"></div><div id="combo"></div><div class="hint">APUNTAR = MOVER · DISPARAR = TOCAR</div></main>
+  <footer><button class="btn" id="pause">Ⅱ pausa</button><button class="btn" id="fire">¡PUM! 💩</button></footer>
+</div>
+<div id="overlay"><div class="card"><span class="bigpoop">💩</span><h1 id="overTitle">POOP <span>SHOT!</span></h1><p id="overText">Apunta rápido. La broma no tiene desperdicio.</p><button class="btn" id="start" style="background:#d9ff43">JUGAR</button></div></div>
+<script>
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),stage=document.getElementById('stage');
+let W,H,targets=[],score=0,time=45,running=false,paused=false,last=0,spawnTimer=0,combo=0,mouse={x:0,y:0};
+function resize(){const r=stage.getBoundingRect?stage.getBoundingRect():stage.getBoundingClientRect();W=canvas.width=r.width*devicePixelRatio;H=canvas.height=r.height*devicePixelRatio;canvas.style.width=r.width+'px';canvas.style.height=r.height+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);mouse.x=mouse.x||r.width/2;mouse.y=mouse.y||r.height/2}addEventListener('resize',resize);
+function rnd(a,b){return a+Math.random()*(b-a)}
+function spawn(){const r=rnd(24,42);targets.push({x:rnd(r,W/devicePixelRatio-r),y:rnd(r,H/devicePixelRatio-r),r,vx:rnd(-90,90),vy:rnd(-80,80),hp:Math.random()<.18?2:1,max:Math.random()<.18?2:1,rot:rnd(0,6),gold:Math.random()<.12})}
+function reset(){score=0;time=45;combo=0;targets=[];spawnTimer=0;for(let i=0;i<5;i++)spawn();document.getElementById('score').textContent='000';document.getElementById('time').textContent='45';document.getElementById('combo').textContent=''}
+function start(){reset();running=true;paused=false;document.getElementById('overlay').classList.add('hidden');last=performance.now();requestAnimationFrame(loop)}
+function drawBg(){ctx.fillStyle='#9bbd75';ctx.fillRect(0,0,W/devicePixelRatio,H/devicePixelRatio);ctx.strokeStyle='rgba(23,37,20,.12)';ctx.lineWidth=2;for(let x=-50;x<W/devicePixelRatio;x+=55){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+180,H/devicePixelRatio);ctx.stroke()}for(let i=0;i<3;i++){ctx.fillStyle='rgba(245,239,200,.32)';ctx.beginPath();ctx.ellipse(W/devicePixelRatio*(.15+i*.35),H/devicePixelRatio*.82,130,32,0,0,7);ctx.fill()}}
+function drawTarget(t){ctx.save();ctx.translate(t.x,t.y);ctx.rotate(t.rot);ctx.scale(t.r/38,t.r/38);ctx.fillStyle=t.gold?'#ffd84a':'#8a5532';ctx.strokeStyle='#172514';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-28,18);ctx.bezierCurveTo(-35,-5,-19,-18,-10,-20);ctx.bezierCurveTo(-16,-33,3,-39,12,-25);ctx.bezierCurveTo(28,-30,31,-8,23,1);ctx.bezierCurveTo(36,12,26,31,8,26);ctx.bezierCurveTo(-8,35,-27,29,-28,18);ctx.fill();ctx.stroke();ctx.fillStyle='#172514';ctx.beginPath();ctx.arc(-8,-5,3,0,7);ctx.arc(10,-5,3,0,7);ctx.fill();ctx.strokeStyle='#172514';ctx.lineWidth=3;ctx.beginPath();ctx.arc(2,5,10,.15,2.8);ctx.stroke();ctx.restore();if(t.hp<t.max){ctx.fillStyle='#efefc9';ctx.fillRect(t.x-t.r,t.y-t.r-10,t.r*2,5);ctx.fillStyle='#ff7043';ctx.fillRect(t.x-t.r,t.y-t.r-10,t.r*2*(t.hp/t.max),5)}}
+function draw(){drawBg();for(const t of targets)drawTarget(t)}
+function loop(now){if(!running)return;if(!paused){let dt=Math.min((now-last)/1000,.04);last=now;time-=dt;if(time<0){time=0;endGame();return}document.getElementById('time').textContent=Math.ceil(time);spawnTimer-=dt;if(spawnTimer<=0&&targets.length<8){spawn();spawnTimer=rnd(.25,Math.min(.9,.5+time/120))}const rw=W/devicePixelRatio,rh=H/devicePixelRatio;for(const t of targets){t.x+=t.vx*dt;t.y+=t.vy*dt;t.rot+=dt*.8;if(t.x<t.r||t.x>rw-t.r)t.vx*=-1;if(t.y<t.r||t.y>rh-t.r)t.vy*=-1;draw()}draw()}else draw();requestAnimationFrame(loop)}
+function shoot(x,y){if(!running||paused)return;let hit=null,dist=999;for(const t of targets){const d=Math.hypot(t.x-x,t.y-y);if(d<t.r+8&&d<dist){hit=t;dist=d}}if(hit){combo++;hit.hp--;if(hit.hp<=0){const add=(hit.gold?300:100)*Math.min(combo,5);score+=add;targets.splice(targets.indexOf(hit),1);for(let i=0;i<5;i++)particles(hit.x,hit.y,hit.gold?'#ffd84a':'#8a5532')}else score+=25;document.getElementById('score').textContent=String(score).padStart(3,'0');const c=document.getElementById('combo');c.textContent=combo>1?combo+'× COMBO':'';c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}else{combo=0;document.getElementById('combo').textContent=''}}
+let particlesList=[];function particles(x,y,c){for(let i=0;i<5;i++)particlesList.push({x,y,vx:rnd(-180,180),vy:rnd(-220,-30),life:rnd(.25,.6),c})}function updateParticles(dt){for(let i=particlesList.length-1;i>=0;i--){const p=particlesList[i];p.life-=dt;if(p.life<=0){particlesList.splice(i,1);continue}p.vy+=500*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,5,0,7);ctx.fill()}}
+function endGame(){running=false;document.getElementById('overTitle').innerHTML='¡FIN! <span>'+score+'</span>';document.getElementById('overText').textContent='Puntuación final: '+score+' puntos. ¿Se te ha quedado buen sabor?';document.getElementById('start').textContent='OTRA VEZ';document.getElementById('overlay').classList.remove('hidden')}
+function pointerPos(e){const r=canvas.getBoundingClientRect();const p=e.touches?e.touches[0]:e;mouse.x=p.clientX-r.left;mouse.y=p.clientY-r.top;const cross=document.getElementById('cross');cross.style.left=mouse.x+'px';cross.style.top=mouse.y+'px';return mouse}
+stage.addEventListener('pointermove',e=>pointerPos(e));stage.addEventListener('pointerdown',e=>{e.preventPrevent?e.preventPrevent():e.preventDefault?.();const p=pointerPos(e);shoot(p.x,p.y)});
+document.getElementById('fire').addEventListener('click',()=>shoot(mouse.x,mouse.y));document.getElementById('start').addEventListener('click',start);document.getElementById('pause').addEventListener('click',()=>{if(!running)return;paused=!paused;if(paused){document.getElementById('overTitle').textContent='PAUSA';document.getElementById('overText').textContent='El campo aguarda tu próximo disparo.';document.getElementById('start').textContent='SEGUIR';document.getElementById('overlay').classList.remove('hidden')}else{document.getElementById('overlay').classList.add('hidden');last=performance.now()}});document.getElementById('overlay').addEventListener('click',e=>{if(e.target===document.getElementById('overlay')&&paused){paused=false;document.getElementById('overlay').classList.add('hidden');last=performance.now()}});
+resize();drawBg();
+</script>
+</body>
+</html>
