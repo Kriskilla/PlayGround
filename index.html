@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FRIKIQ — El desafío definitivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#17171c; --paper:#f5f1e8; --pink:#ff4fa3; --yellow:#ffd84d; --blue:#6c78ff; --green:#61d39a; --red:#ff6767; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family:'DM Sans',sans-serif; color:var(--ink); background:var(--paper); overflow-x:hidden; }
+    body::before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.28; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E"); z-index:20; }
+    button { font:inherit; }
+    .shell { min-height:100vh; display:grid; grid-template-columns:230px 1fr 260px; }
+    .rail { background:#1d1d25; color:white; padding:24px 18px; display:flex; flex-direction:column; position:relative; z-index:2; }
+    .brand { display:flex; align-items:center; gap:10px; margin-bottom:38px; }
+    .brand-mark { width:42px; height:42px; background:var(--yellow); color:var(--ink); border-radius:50%; display:grid; place-items:center; border:3px solid white; box-shadow:4px 4px 0 var(--pink); font-family:'Anton'; font-size:23px; transform:rotate(-7deg); }
+    .brand-name { font-family:'Anton'; font-size:25px; letter-spacing:1px; line-height:.82; }.brand-name span { color:var(--yellow); }
+    .nav-label { color:#8f8f9e; font-size:10px; letter-spacing:2px; text-transform:uppercase; margin:0 8px 10px; }
+    .nav { display:grid; gap:7px; }.nav button { border:0; color:#aaaabd; background:transparent; border-radius:10px; padding:12px 10px; display:flex; align-items:center; gap:10px; cursor:pointer; text-align:left; font-weight:700; }.nav button.active { background:#34343f; color:white; }.nav button.active .nav-icon { background:var(--yellow); color:var(--ink); }
+    .nav-icon { width:30px; height:30px; border-radius:8px; background:#292931; display:grid; place-items:center; font-size:15px; }
+    .rail-bottom { margin-top:auto; }.streak-card { border:1px solid #3a3a45; border-radius:14px; padding:13px; background:#26262f; }.streak-card small { color:#9999a8; }.streak-row { display:flex; align-items:center; justify-content:space-between; margin-top:5px; font-weight:800; }.flame { color:var(--yellow); }
+
+    main { padding:28px 38px 24px; min-width:0; position:relative; }
+    .topbar { height:50px; display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }.topbar h1 { margin:0; font-family:'Anton'; font-size:27px; letter-spacing:.5px; }.topbar h1 em { color:#77777f; font-style:normal; font-family:'DM Sans'; font-size:13px; letter-spacing:0; margin-left:9px; }
+    .profile { display:flex; align-items:center; gap:9px; }.avatar { width:38px; height:38px; border-radius:50%; background:var(--blue); border:2px solid white; box-shadow:0 2px 0 #bcb8aa; display:grid; place-items:center; }.online { width:8px; height:8px; border-radius:50%; background:#53c98b; border:2px solid var(--paper); margin-left:-15px; align-self:flex-end; }
+
+    .game-head { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:16px; }.category-pill { display:inline-flex; align-items:center; gap:7px; background:#e9e4d7; border-radius:30px; padding:7px 10px 7px 8px; font-size:12px; font-weight:800; }.category-dot { width:28px; height:28px; border-radius:50%; background:var(--pink); display:grid; place-items:center; }
+    .round { font-size:12px; font-weight:800; color:#77777f; }.round strong { color:var(--ink); font-size:22px; }
+    .progress { height:5px; background:#ded8c9; border-radius:20px; overflow:hidden; margin-bottom:20px; }.progress span { display:block; height:100%; width:10%; background:var(--pink); transition:.4s ease; }
+
+    .question-card { background:white; min-height:210px; border:2px solid var(--ink); border-radius:18px; box-shadow:7px 7px 0 var(--ink); padding:28px 34px 24px; position:relative; overflow:hidden; }.question-card::after { content:""; position:absolute; width:130px; height:130px; border-radius:50%; border:18px solid #f2eee4; right:-55px; bottom:-72px; }.difficulty { color:#77777f; font-size:10px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; }.question-card h2 { font-size:clamp(21px,2.2vw,31px); max-width:820px; line-height:1.18; margin:20px 0 10px; position:relative; z-index:1; }
+    .answers { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }.answer { min-height:72px; border:2px solid #dedbd2; background:#fbfaf6; border-radius:13px; padding:10px 13px; display:flex; align-items:center; gap:12px; text-align:left; cursor:pointer; font-weight:700; transition:.16s; position:relative; }.answer:hover:not(:disabled) { transform:translateY(-2px); border-color:var(--ink); box-shadow:0 4px 0 #ddd6c6; }.answer:disabled { cursor:default; }.letter { flex:0 0 36px; height:36px; border-radius:9px; background:#ece8dc; display:grid; place-items:center; font-family:'Anton'; font-size:17px; }.answer.correct { border-color:#34b97b; background:#ddf6e9; }.answer.correct .letter { background:#61d39a; }.answer.wrong { border-color:#ed6868; background:#ffe3e0; }.answer.wrong .letter { background:#ff6767; }.answer.dim { opacity:.38; }
+
+    .bottom-bar { display:flex; justify-content:space-between; align-items:center; margin-top:19px; }.lifelines { display:flex; gap:8px; }.lifeline { height:44px; min-width:44px; border:1.5px solid #d2cdbf; background:white; border-radius:11px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:7px; padding:0 11px; }.lifeline.used { opacity:.35; text-decoration:line-through; }.lifeline span { font-size:16px; }.next { height:46px; border:0; border-radius:12px; background:var(--ink); color:white; padding:0 18px; font-weight:800; cursor:pointer; opacity:0; transform:translateY(5px); pointer-events:none; transition:.2s; }.next.show { opacity:1; transform:none; pointer-events:auto; }
+
+    .score-panel { border-left:1px solid #ddd7c8; padding:28px 22px; background:rgba(255,255,255,.38); }.score-head { display:flex; justify-content:space-between; align-items:center; }.score-head h3 { font-family:'Anton'; margin:0; font-size:18px; }.live { font-size:10px; font-weight:800; color:#4dac7c; }.live::before { content:""; display:inline-block; width:7px; height:7px; background:#61d39a; border-radius:50%; margin-right:5px; }
+    .podium { margin:23px 0 18px; }.rank-row { display:grid; grid-template-columns:32px 38px 1fr auto; align-items:center; gap:8px; padding:9px 6px; border-radius:11px; }.rank-row.me { background:var(--yellow); }.place { font-weight:800; font-size:12px; }.mini-avatar { width:32px; height:32px; border-radius:50%; background:#ddd5c3; display:grid; place-items:center; font-size:13px; }.rank-row:nth-child(2) .mini-avatar { background:var(--pink); }.rank-row:nth-child(3) .mini-avatar { background:#7c85d9; }.rname { font-size:12px; font-weight:800; }.rscore { font-family:'Anton'; font-size:15px; }
+    .cats { margin-top:28px; }.cats h3 { font-family:'Anton'; font-size:17px; margin-bottom:12px; }.cat-grid { display:grid; gap:8px; }.cat { height:55px; border:1.5px solid #ddd7c8; border-radius:12px; background:white; display:flex; align-items:center; padding:8px; gap:9px; cursor:pointer; }.cat.active { border:2px solid var(--ink); box-shadow:3px 3px 0 var(--ink); }.cat-icon { width:38px; height:38px; border-radius:9px; display:grid; place-items:center; }.cat-name { font-size:11px; font-weight:800; }.cat-score { font-size:9px; color:#8d8a80; }
+
+    .toast { position:fixed; left:50%; bottom:24px; z-index:30; transform:translate(-50%,100px); background:var(--ink); color:white; border-radius:12px; padding:12px 16px; font-weight:800; transition:.3s; }.toast.show { transform:translate(-50%,0); }
+    .screen { display:none; }.screen.active { display:block; }
+    .start-screen { min-height:calc(100vh - 100px); place-items:center; }.start-screen.active { display:grid; }.hero { text-align:center; max-width:720px; }.hero-badge { display:inline-block; background:var(--pink); color:white; font-size:11px; font-weight:800; letter-spacing:2px; padding:8px 12px; transform:rotate(-2deg); }.hero h1 { font-family:'Anton'; font-size:clamp(52px,8vw,92px); line-height:.86; margin:20px 0; }.hero h1 span { color:var(--pink); }.hero p { color:#77777f; font-weight:600; }.start-btn { border:0; border-radius:14px; background:var(--yellow); color:var(--ink); height:58px; padding:0 28px; font-weight:900; box-shadow:6px 6px 0 var(--ink); cursor:pointer; margin-top:14px; }.start-btn:hover { transform:translate(-2px,-2px); box-shadow:8px 8px 0 var(--ink); }
+    .modal { position:fixed; inset:0; z-index:40; background:rgba(23,23,28,.72); display:none; place-items:center; }.modal.show { display:grid; }.modal-card { width:min(420px,calc(100% - 30px)); background:var(--paper); border:3px solid var(--ink); border-radius:18px; box-shadow:10px 10px 0 var(--ink); padding:28px; text-align:center; }.modal-card h2 { font-family:'Anton'; font-size:38px; margin:8px 0; }.big-score { font-family:'Anton'; font-size:64px; color:var(--pink); line-height:1; }.modal-actions { display:flex; gap:8px; justify-content:center; margin-top:20px; }.modal-actions button { height:44px; border:2px solid var(--ink); border-radius:10px; background:white; padding:0 16px; font-weight:800; cursor:pointer; }.modal-actions .primary { background:var(--yellow); }
+
+    @media(max-width:1050px) { .shell { grid-template-columns:84px 1fr 220px; }.rail { padding:20px 12px; }.brand-name,.nav-label,.nav button span:last-child,.streak-card small,.streak-row span:last-child { display:none; }.brand { justify-content:center; }.nav button { justify-content:center; }.nav-icon { margin:auto; }.score-panel { padding:24px 12px; }.rank-row { grid-template-columns:24px 32px 1fr auto; } }
+    @media(max-width:760px) { .shell { display:block; }.rail { position:fixed; z-index:10; bottom:0; left:0; right:0; height:68px; padding:7px 10px; flex-direction:row; }.brand,.rail-bottom,.nav-label { display:none; }.nav { width:100%; grid-template-columns:repeat(5,1fr); }.nav button { flex-direction:column; gap:2px; padding:5px; font-size:9px; }.nav button span:last-child { display:block; }.nav-icon { width:29px; height:29px; }.score-panel { display:none; } main { padding:18px 16px 88px; }.topbar { margin-bottom:8px; }.topbar h1 em { display:none; }.answers { grid-template-columns:1fr; }.answer { min-height:61px; }.question-card { padding:20px 20px; min-height:190px; box-shadow:5px 5px 0 var(--ink); }.question-card h2 { margin-top:14px; }.lifeline { padding:0 8px; }.lifeline b { display:none; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <div class="brand"><div class="brand-mark">F</div><div class="brand-name">FRIKI<span>IQ</span></div></div>
+      <div class="nav-label">Tu universo</div>
+      <nav class="nav">
+        <button class="active" data-view="game"><div class="nav-icon">⚡</div><span>Jugar</span></button>
+        <button><div class="nav-icon">🏆</div><span>Ranking</span></button>
+        <button><div class="nav-icon">◆</div><span>Categorías</span></button>
+        <button><div class="nav-icon">★</div><span>Logros</span></button>
+        <button><div class="nav-icon">⚙</div><span>Ajustes</span></button>
+      </nav>
+      <div class="rail-bottom"><div class="streak-card"><small>Racha actual</small><div class="streak-row"><span class="flame">🔥 4 días</span><span>XP 1.240</span></div></div></div>
+    </aside>
+
+    <main>
+      <div class="topbar"><h1>DUELO RÁPIDO <em>Temporada 4</em></h1><div class="profile"><div class="avatar">🧙</div><div class="online"></div></div></div>
+
+      <section id="startScreen" class="screen start-screen active">
+        <div class="hero"><div class="hero-badge">NUEVA PARTIDA</div><h1>¿QUÉ TAN<br><span>FRIKI</span> ERES?</h1><p>10 preguntas. 4 categorías. Una sola oportunidad de subir al podio.</p><button class="start-btn" id="startBtn">EMPEZAR EL DUelo</button></div>
+      </section>
+
+      <section id="gameScreen" class="screen">
+        <div class="game-head"><div class="category-pill"><div class="category-dot" id="catDot">🎬</div><span id="catName">Cine & Series</span></div><div class="round">PREGUNTA <strong id="roundNum">01</strong> / 10</div></div>
+        <div class="progress"><span id="progress"></span></div>
+        <article class="question-card"><div class="difficulty" id="difficulty">DIFICULTAD · NORMAL</div><h2 id="questionText">Cargando pregunta...</h2></article>
+        <div class="answers" id="answers"></div>
+        <div class="bottom-bar"><div class="lifelines"><button class="lifeline" id="fifty" title="Eliminar dos respuestas"><span>50</span><b>50</b></button><button class="lifeline" id="people" title="Voto del público"><span>👥</span><b>Público</b></button><button class="lifeline" id="skip" title="Cambiar pregunta"><span>↷</span><b>Saltar</b></button></div><button class="next" id="nextBtn">Siguiente →</button></div>
+      </section>
+    </main>
+
+    <aside class="score-panel"><div class="score-head"><h3>PODIO EN VIVO</h3><span class="live">EN JUEGO</span></div><div class="podium" id="podium">
+      <div class="rank-row"><span class="place">01</span><div class="mini-avatar">🦸</div><span class="rname">NeoMax</span><span class="rscore">8.420</span></div>
+      <div class="rank-row"><span class="place">02</span><div class="mini-avatar">👾</div><span class="rname">PixelCat</span><span class="rscore">7.980</span></div>
+      <div class="rank-row me"><span class="place">03</span><div class="mini-avatar">🧙</div><span class="rname">Tú</span><span class="rscore" id="sideScore">1.200</span></div>
+      <div class="rank-row"><span class="place">04</span><div class="mini-avatar">🛸</div><span class="rname">MoonLord</span><span class="rscore">1.120</span></div>
+    </div><div class="cats"><h3>CATEGORÍAS</h3><div class="cat-grid" id="catGrid"></div></div></aside>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="modal" id="modal"><div class="modal-card"><div class="hero-badge">PARTIDA FINALIZADA</div><h2 id="endTitle">¡Buen trabajo!</h2><div class="big-score" id="finalScore">0</div><p id="endText">puntos conseguidos</p><div class="modal-actions"><button id="restartBtn">Otra partida</button><button class="primary" id="saveBtn">Guardar récord</button></div></div></div>
+
+<script>
+const categories={cine:{name:'Cine & Series',icon:'🎬',color:'#ff4fa3'},libros:{name:'Libros',icon:'📚',color:'#ffd84d'},comics:{name:'Cómics',icon:'⚡',color:'#6c78ff'},juegos:{name:'Videojuegos',icon:'🎮',color:'#61d39a'},toy:{name:'Juguetes',icon:'🤖',color:'#ff6767'}};
+const questions=[
+ {cat:'cine',d:'NORMAL',q:'¿Cuál fue el primer largometraje de Pixar?',a:['Toy Story','Bichos','Monstruos S.A.','Buscando a Nemo'],c:0},
+ {cat:'libros',d:'FÁCIL',q:'¿Qué casa estudia la chica Hermione Granger?',a:['Slytherin','Ravenclaw','Hufflepuff','Gryffindor'],c:3},
+ {cat:'comics',d:'DIFÍCIL',q:'¿Cómo se llama el planeta natal de Superman?',a:['Oa','Xandar','Krypton','Apokolips'],c:2},
+ {cat:'juegos',d:'NORMAL',q:'En Zelda: Breath of the Wild, ¿cómo se llama el protagonista?',a:['Zelda','Link','Ganondorf','Sidon'],c:1},
+ {cat:'toy',d:'FÁCIL',q:'¿Qué era el juguete estrella en la película “Juguetes”?',a:['Los Transformers','Los Power Rangers','Los soldados de juguete','Los He-Man'],c:2},
+ {cat:'cine',d:'DIFÍCIL',q:'¿Qué actor interpreta a Eleven en Stranger Things?',a:['Sadie Sink','Millie Bobby Brown','Natalia Dyer','Winona Ryder'],c:1},
+ {cat:'juegos',d:'DIFÍCIL',q:'¿Cuál fue el juego de lanzamiento de la Game Boy?',a:['Pokémon Red','Super Mario Land','Tetris','Kirby'],c:2},
+ {cat:'comics',d:'NORMAL',q:'¿Quién creó a Spider-Man junto a Stan Lee?',a:['Jack Kirby','Steve Ditko','Frank Miller','Todd McFarlane'],c:1},
+ {cat:'libros',d:'DIFÍCIL',q:'¿Quién escribió “El Hobbit”?',a:['C. S. Lewis','George R. R. Martin','J. R. R. Tolkien','Terry Pratchett'],c:2},
+ {cat:'toy',d:'NORMAL',q:'¿Qué nombre tiene la muñeca española basada en un personaje de película?',a:['Nancy','Barbie','Nenuco','Tarta de Fresa'],c:0}
+];
+let deck=[],index=0,score=1200,answered=false,used={fifty:false,people:false,skip:false};
+const $=s=>document.querySelector(s), letters=['A','B','C','D'];
+function shuffle(a){return [...a].sort(()=>Math.random-.5)}
+function buildCatGrid(){ $('#catGrid').innerHTML=Object.entries(categories).map(([k,v])=>`<button class="cat" data-cat="${k}"><div class="cat-icon" style="background:${v.color}">${v.icon}</div><div><div class="cat-name">${v.name}</div><div class="cat-score">${Math.floor(Math.random()*900)} pts</div></div></button>`).join(''); }
+function start(){deck=shuffle(questions);index=0;score=1200;answered=false;used={fifty:false,people:false,skip:false};document.querySelectorAll('.lifeline').forEach(x=>x.classList.remove('used'));$('#startScreen').classList.remove('active');$('#gameScreen').classList.add('active');render();}
+function render(){ answered=false;const q=deck[index],c=categories[q.cat];$('#roundNum').textContent=String(index+1).padStart(2,'0');$('#progress').style.width=((index+1)*10)+'%';$('#catName').textContent=c.name;$('#catDot').textContent=c.icon;$('#catDot').style.background=c.color;$('#difficulty').textContent='DIFICULTAD · '+q.d;$('#questionText').textContent=q.q;$('#nextBtn').classList.remove('show');$('#answers').innerHTML=q.a.map((a,i)=>`<button class="answer" data-i="${i}"><span class="letter">${letters[i]}</span><span>${a}</span></button>`).join('');document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>answer(+b.dataset.i));}
+function answer(i){if(answered)return;answered=true;const q=deck[index];document.querySelectorAll('.answer').forEach(b=>{const bi=+b.dataset.i;b.disabled=true;if(bi===q.c)b.classList.add('correct');else if(bi===i)b.classList.add('wrong');else b.classList.add('dim')});if(i===q.c){score+=420;toast('¡Respuesta correcta! +420');}else{score=Math.max(0,score-180);toast('¡Casi! -180 puntos')}$('#sideScore').textContent=score.toLocaleString('es-ES');$('#nextBtn').classList.add('show');}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
+function end(){const bonus=score>=1700?1:0;$('#modal').classList.add('show');$('#finalScore').textContent=score.toLocaleString('es-ES');$('#endTitle').textContent=score>=2300?'¡Sabiduría legendaria!':score>=1500?'¡Mítico!':'¡Sigue entrenando!';$('#endText').textContent='puntos conseguidos · '+Math.round((score-1200)/420)+' aciertos';}
+$('#startBtn').onclick=start;$('#nextBtn').onclick=()=>{if(index<deck.length-1){index++;render()}else end()};
+$('#restartBtn').onclick=()=>{$('#modal').classList.remove('show');start()};$('#saveBtn').onclick=()=>{localStorage.setItem('frikiq-best',String(Math.max(score,+localStorage.getItem('frikiq-best'||0))));toast('Récord guardado');};
+$('#fifty').onclick=e=>{if(used.fifty||answered)return;used.fifty=true;e.currentTarget.classList.add('used');const q=deck[index];let removed=0;document.querySelectorAll('.answer').forEach(b=>{if(+b.dataset.i!==q.c&&removed<2&&Math.random()>-.1){b.classList.add('dim');b.disabled=true;removed++}})};
+$('#people').onclick=e=>{if(used.people||answered)return;used.people=true;e.currentTarget.classList.add('used');const q=deck[index];toast('La audiencia vota: '+q.a[q.c]+' (68%)')};
+$('#skip').onclick=e=>{if(used.skip||answered)return;used.skip=true;e.currentTarget.classList.add('used');if(index<deck.length-1){index++;render()}else end()};
+buildCatGrid();
+</script>
+</body>
+</html>
