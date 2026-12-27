@@ -50,7 +50,24 @@
 
     @media(max-width:1050px) { .shell { grid-template-columns:84px 1fr 220px; }.rail { padding:20px 12px; }.brand-name,.nav-label,.nav button span:last-child,.streak-card small,.streak-row span:last-child { display:none; }.brand { justify-content:center; }.nav button { justify-content:center; }.nav-icon { margin:auto; }.score-panel { padding:24px 12px; }.rank-row { grid-template-columns:24px 32px 1fr auto; } }
     @media(max-width:760px) { .shell { display:flex; flex-direction:column; }.rail { position:fixed; z-index:10; bottom:0; left:0; right:0; height:68px; padding:7px 10px; flex-direction:row; order:3; }.brand,.rail-bottom,.nav-label { display:none; }.nav { width:100%; grid-template-columns:repeat(5,1fr); }.nav button { flex-direction:column; gap:2px; padding:5px; font-size:9px; }.nav button span:last-child { display:block; }.nav-icon { width:29px; height:29px; } main { order:1; padding:18px 16px 30px; }.score-panel { display:block; order:2; border-left:0; border-top:1px solid #ddd7c8; padding:22px 16px 92px; }.score-panel .cat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.topbar { margin-bottom:8px; height:auto; min-height:50px; gap:8px; }.topbar h1 { font-size:21px; }.topbar h1 em { display:none; }.progress-summary { gap:8px; padding:7px 9px; }.progress-summary strong { font-size:15px; }.answers { grid-template-columns:1fr; }.answer { min-height:61px; }.question-card { padding:20px 20px; min-height:190px; box-shadow:5px 5px 0 var(--ink); }.question-card h2 { margin-top:14px; }.lifeline { padding:0 8px; }.lifeline b { display:none; }.achievement-grid { grid-template-columns:1fr; } }
-  .multiverse-btn{display:block;margin:13px auto 0;background:#fff;border:2px solid var(--ink);border-radius:11px;padding:12px 16px;font-weight:900;color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink);font-size:12px}.multiverse-btn:hover{background:#e8e2ff}.multiverse-btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.achievement-card.secret:not(.unlocked){border-style:dashed;background:#f8f6f1}.achievement-card .rarity{display:inline-block;margin-top:8px;padding:3px 8px;border-radius:20px;background:#eee;color:#555;font-size:10px;font-weight:900}.achievement-card .rarity.rara{background:#dce7ff;color:#25438f}.achievement-card .rarity.epica{background:#eadbff;color:#6838a9}.achievement-card .rarity.legendaria{background:#ffe5a0;color:#815100}.achievement-card .unlock-state{margin-top:5px}@media(max-width:480px){.category-card{padding:12px;min-width:0;display:flex;flex-direction:column}.category-card-head{gap:8px}.category-card-icon{width:38px;height:40px;flex-shrink:0;font-size:20px}.category-card h3{min-width:0;overflow-wrap:anywhere;font-size:15px;line-height:1.2}.category-card p{flex:1;min-height:0;font-size:12px}.accuracy{gap:5px;font-size:11px;flex-wrap:wrap}.accuracy-track{min-width:12px}.category-card button{min-height:44px;font-size:14px;margin-top:12px}}</style>
+  .multiverse-btn{display:block;margin:13px auto 0;background:#fff;border:2px solid var(--ink);border-radius:11px;padding:12px 16px;font-weight:900;color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink);font-size:12px}.multiverse-btn:hover{background:#e8e2ff}.multiverse-btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.achievement-card.secret:not(.unlocked){border-style:dashed;background:#f8f6f1}.achievement-card .rarity{display:inline-block;margin-top:8px;padding:3px 8px;border-radius:20px;background:#eee;color:#555;font-size:10px;font-weight:900}.achievement-card .rarity.rara{background:#dce7ff;color:#25438f}.achievement-card .rarity.epica{background:#eadbff;color:#6838a9}.achievement-card .rarity.legendaria{background:#ffe5a0;color:#815100}.achievement-card .unlock-state{margin-top:5px}@media(max-width:480px){.category-card{padding:12px;min-width:0;display:flex;flex-direction:column}.category-card-head{gap:8px}.category-card-icon{width:38px;height:40px;flex-shrink:0;font-size:20px}.category-card h3{min-width:0;overflow-wrap:anywhere;font-size:15px;line-height:1.2}.category-card p{flex:1;min-height:0;font-size:12px}.accuracy{gap:5px;font-size:11px;flex-wrap:wrap}.accuracy-track{min-width:12px}.category-card button{min-height:44px;font-size:14px;margin-top:12px}}
+    /* Marca visible cuando la barra lateral se reduce o desaparece. */
+    .mobile-wordmark { display:none; }
+    @media(max-width:1050px) {
+      .topbar h1 .desktop-title { display:none; }
+      .mobile-wordmark { display:inline-flex; align-items:center; gap:7px; color:var(--ink); font:27px/1 'Anton',sans-serif; letter-spacing:.5px; white-space:nowrap; }
+      .mobile-brand-iq { color:var(--yellow); background:var(--ink); border-radius:4px; padding:0 3px; }
+      .mobile-brand-mark { display:none; }
+      .progress-summary { flex-shrink:0; }
+    }
+    @media(max-width:760px) {
+      .mobile-wordmark { font-size:clamp(22px,6.6vw,29px); }
+      .mobile-brand-mark { display:grid; place-items:center; width:30px; height:30px; flex:none; border:2px solid var(--ink); background:var(--yellow); border-radius:50%; box-shadow:2px 2px 0 var(--pink); font-size:19px; transform:rotate(-7deg); }
+    }
+    @media(max-width:350px) {
+      .mobile-brand-mark { display:none; }
+    }
+</style>
 </head>
 <body>
   <div class="shell">
@@ -68,7 +85,7 @@
     </aside>
 
     <main>
-      <div class="topbar"><h1>DESAFÍA TU SABER <em>Temporada 4</em></h1><div class="progress-summary" aria-live="polite"><div><small>Nivel</small><strong id="summaryLevel">1</strong></div><div><small>Total acumulado</small><strong class="summary-total" id="summaryPoints">0</strong></div></div></div>
+      <div class="topbar"><h1><span class="desktop-title">DESAFÍA TU SABER <em>Temporada 4</em></span><span class="mobile-wordmark"><span class="mobile-brand-mark" aria-hidden="true">F</span><span>FRIKI<span class="mobile-brand-iq">IQ</span></span></span></h1><div class="progress-summary" aria-live="polite"><div><small>Nivel</small><strong id="summaryLevel">1</strong></div><div><small>Total acumulado</small><strong class="summary-total" id="summaryPoints">0</strong></div></div></div>
 
       <section id="startScreen" class="screen start-screen active">
         <div class="hero"><div class="hero-badge">NUEVA PARTIDA</div><h1>¿QUÉ TAN<br><span>FRIKI</span> ERES?</h1><p>10 preguntas. 10 categorías. 500 preguntas en total. Demuestra cuánto sabes y supera tu mejor récord.</p><button class="start-btn" id="startBtn">DEMOSTRAR LO QUE SABES</button><button class="multiverse-btn" id="multiverseBtn">🌈 MULTIVERSO · UNA DE CADA CATEGORÍA</button><div class="daily-card"><div class="daily-card-head"><h2>🌟 RETO DIARIO</h2><div class="achievement-summary">🔥 <span id="dailyStreak">Racha: 0 días</span></div></div><p class="daily-status" id="dailyStatus">10 preguntas nuevas para hoy. Completa el reto y gana +250 puntos.</p><button class="daily-btn" id="dailyBtn">JUGAR RETO DE HOY</button></div></div>
