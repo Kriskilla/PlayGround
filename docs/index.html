@@ -90,6 +90,43 @@
     .audience-card .modal-actions button { width:100%; min-height:46px; height:auto; padding:9px 12px; }
     .audience-card .modal-actions button:disabled { opacity:.55; cursor:wait; }
     @media(prefers-reduced-motion:reduce) { .audience-fill { transition:none; } }
+
+    /* Centro de mando: ayuda, créditos y asistencia. */
+    .settings-screen { max-width:860px; padding:8px 0 24px; }
+    .settings-stack { display:grid; gap:17px; }
+    .settings-card { min-width:0; border:2px solid var(--ink); border-radius:16px; background:white; padding:clamp(15px,3vw,23px); box-shadow:4px 4px 0 #d8d2c2; }
+    .settings-card h3 { margin:0 0 12px; font:23px/1.15 'Anton',Impact,sans-serif; }
+    .settings-card p { margin:0; color:#5d5b55; line-height:1.55; font-size:14px; }
+    .settings-about { background:var(--ink); color:white; box-shadow:4px 4px 0 #df006b; display:flex; flex-wrap:wrap; align-items:center; gap:14px 21px; }
+    .settings-about-logo { font:clamp(40px,7vw,54px)/1 'Anton',Impact,sans-serif; letter-spacing:-.4px; white-space:nowrap; transform:skewX(-10deg); margin-left:5px; }
+    .settings-about-logo span { color:#ff3193; }
+    .settings-about-text { flex:1 1 190px; min-width:0; }
+    .settings-about-text p { color:#e7e5df; }
+    .settings-about-text strong { color:var(--yellow); }
+    .settings-version { font-size:11px; font-weight:800; color:var(--yellow); margin-top:5px; display:inline-block; }
+    .settings-actions { display:grid; gap:9px; }
+    .settings-action { display:flex; align-items:center; gap:11px; width:100%; min-height:58px; border:2px solid #dedbd2; border-radius:12px; padding:10px; text-align:left; background:#fbfaf6; color:var(--ink); font:inherit; cursor:pointer; }
+    .settings-action:hover { border-color:var(--ink); background:#fff8cf; }
+    .settings-action:focus-visible,.settings-faq summary:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+    .settings-action-icon { flex:0 0 36px; height:36px; display:grid; place-items:center; border-radius:9px; background:var(--yellow); font-size:20px; }
+    .settings-action:nth-child(2) .settings-action-icon { background:#ffd5e9; }
+    .settings-action:nth-child(3) .settings-action-icon { background:#e5e1ff; }
+    .settings-action-label { flex:1; min-width:0; overflow-wrap:anywhere; }
+    .settings-action-label strong { display:block; font-size:14px; line-height:1.35; }
+    .settings-action-label small { display:block; font-size:11px; color:#5d5b55; margin-top:3px; line-height:1.35; }
+    .settings-arrow { font-size:19px; font-weight:800; }
+    .settings-faq details { border-top:1px solid #dedbd2; }
+    .settings-faq details:last-child { border-bottom:1px solid #dedbd2; }
+    .settings-faq summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px; padding:11px 2px; font-weight:800; font-size:14px; line-height:1.35; }
+    .settings-faq summary::-webkit-details-marker { display:none; }
+    .settings-faq summary::after { content:'+'; color:#a80052; font-size:24px; line-height:1; flex-shrink:0; }
+    .settings-faq details[open] summary::after { content:'−'; }
+    .settings-faq details p { padding:0 3px 14px; }
+    #supportModal { padding:12px; }
+    #supportModal .modal-card { width:min(420px,100%); max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px); overflow:auto; padding:23px; box-shadow:5px 5px 0 var(--ink); }
+    #supportModal h2 { font-size:clamp(26px,7vw,34px); line-height:1.1; }
+    body.support-open { overflow:hidden; }
+    @media(max-width:760px) { .settings-screen { padding-bottom:76px; } .settings-screen .categories-title h2 { font-size:29px; } }
 </style>
 </head>
 <body>
@@ -126,6 +163,34 @@
         <div class="categories-title"><div><h2>RANKING</h2><p>Tus mejores partidas y tu récord personal.</p></div></div>
         <div id="rankingCards" class="achievement-grid"></div>
       </section>
+
+      <section id="settingsScreen" class="screen settings-screen">
+        <div class="categories-title"><div><h2>CENTRO DE MANDO</h2><p>Ajustes, ayuda y créditos.</p></div></div>
+        <div class="settings-stack">
+          <div class="settings-card settings-about">
+            <div class="settings-about-logo">FRIKI<span>Q</span></div>
+            <div class="settings-about-text"><p>El desafío friki definitivo.</p><p>Creado por <strong>Kriskilla</strong>, con ayuda de IA y mucho espíritu friki.</p><span class="settings-version">BETA · EN DESARROLLO</span></div>
+          </div>
+          <div class="settings-card">
+            <h3>🛟 PEDIR REFUERZOS</h3>
+            <div class="settings-actions">
+              <button type="button" class="settings-action" data-support="assistance"><span class="settings-action-icon" aria-hidden="true">🛟</span><span class="settings-action-label"><strong>Solicitar asistencia</strong><small>¿Te has quedado atascado?</small></span><span class="settings-arrow" aria-hidden="true">›</span></button>
+              <button type="button" class="settings-action" data-support="bug"><span class="settings-action-icon" aria-hidden="true">🐛</span><span class="settings-action-label"><strong>Reportar un bug</strong><small>Captura errores o preguntas incorrectas.</small></span><span class="settings-arrow" aria-hidden="true">›</span></button>
+              <button type="button" class="settings-action" data-support="suggestion"><span class="settings-action-icon" aria-hidden="true">💡</span><span class="settings-action-label"><strong>Enviar una sugerencia</strong><small>Propón preguntas, categorías o ideas.</small></span><span class="settings-arrow" aria-hidden="true">›</span></button>
+            </div>
+          </div>
+          <div class="settings-card settings-faq">
+            <h3>📖 MANUAL DEL FRIKI · FAQ</h3>
+            <details><summary>¿Cómo se juega?</summary><p>Cada partida tiene 10 preguntas con cuatro opciones. Elige la correcta y consigue puntos y experiencia. ¡Demuestra tu poder friki!</p></details>
+            <details><summary>¿Qué modos de juego hay?</summary><p>Partida clásica con preguntas según tu nivel, partidas de una categoría a tu elección, Multiverso con una pregunta por categoría y un reto diario de 10 preguntas.</p></details>
+            <details><summary>¿Cómo gano puntos y subo de nivel?</summary><p>Cada acierto da 100 puntos y hasta 50 de bonus por rapidez. Ganas experiencia incluso al fallar, y subes un nivel por cada 1.000 XP.</p></details>
+            <details><summary>¿Cómo funcionan los comodines?</summary><p>Puedes usar una vez por partida el 50:50, que elimina dos opciones incorrectas; el Público, que muestra una votación simulada, y Saltar, que pasa a la siguiente pregunta sin restar puntos.</p></details>
+            <details><summary>¿Qué es el reto diario?</summary><p>Una partida especial que cambia cada día. Al completarla consigues 250 puntos extra y puedes mantener una racha de días consecutivos.</p></details>
+            <details><summary>¿Cómo desbloqueo los logros?</summary><p>Jugando y superando desafíos. Consulta la sección Logros para ver las insignias y los requisitos de las que aún no has conseguido. Algunas son secretas. ¡Que la curiosidad te acompañe!</p></details>
+            <details><summary>¿Dónde se guarda mi progreso?</summary><p>Los puntos, niveles, logros y récords se guardan en el almacenamiento local de tu navegador. No se sincronizan entre dispositivos y pueden perderse si borras los datos del sitio. El ranking actual es personal, no global.</p></details>
+          </div>
+        </div>
+      </section>
       <section id="gameScreen" class="screen">
         <div class="game-head"><div class="category-pill"><div class="category-dot" id="catDot">🎬</div><span id="catName">Cine & Series</span></div><div class="round">PREGUNTA <strong id="roundNum">01</strong> / 10</div></div>
         <div class="progress"><span id="progress"></span></div>
@@ -150,6 +215,15 @@
       <p class="audience-status" id="audienceStatus" role="status">Votación simulada en directo…</p>
       <div class="audience-results" id="audienceResults" aria-label="Resultados de la votación"></div>
       <div class="modal-actions"><button class="primary" id="acceptAudience" disabled>Aceptar y continuar</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="supportModal" role="dialog" aria-modal="true" aria-labelledby="supportTitle" aria-describedby="supportCopy">
+    <div class="modal-card">
+      <div class="hero-badge">🚧 EN CONSTRUCCIÓN</div>
+      <h2 id="supportTitle"></h2>
+      <p id="supportCopy" class="modal-copy"></p>
+      <div class="modal-actions"><button type="button" class="primary" id="closeSupport">¡Entendido!</button></div>
     </div>
   </div>
   <div class="modal" id="modal"><div class="modal-card"><div class="hero-badge">PARTIDA FINALIZADA · PROGRESO GUARDADO</div><h2 id="endTitle">¡Buen trabajo!</h2><div class="big-score" id="finalScore">0</div><p id="endText">puntos conseguidos</p><details class="round-breakdown"><summary>Ver puntos por ronda</summary><div class="round-points" id="roundPoints"></div></details><div class="modal-actions"><button class="primary" id="restartBtn">Otra partida</button></div></div></div>
@@ -201,7 +275,7 @@ function dailyDeck(key){let seed=0;for(const ch of key)seed=(seed*31+ch.charCode
 function difficultyOrder(level){return level<=2?['FÁCIL','NORMAL','DIFÍCIL']:level<=5?['NORMAL','FÁCIL','DIFÍCIL']:['DIFÍCIL','NORMAL','FÁCIL'];}
 function normalDeck(pool,level){const result=[];for(const d of difficultyOrder(level)){result.push(...shuffle(pool.filter(q=>q.d===d)).slice(0,Math.max(0,10-result.length)));if(result.length===10)break;}return shuffle(result);}
 function multiverseDeck(level){return shuffle(Object.keys(categories).map(cat=>{const pool=questions.filter(q=>q.cat===cat);for(const d of difficultyOrder(level)){const candidates=pool.filter(q=>q.d===d);if(candidates.length)return shuffle(candidates)[0];}return null;}).filter(Boolean));}
-function beginGame(mode='normal'){gameMode=mode;dailyDate=mode==='daily'?dateKey():'';const pool=mode==='daily'?dailyDeck(dailyDate):questions.filter(q=>!selectedCategory||q.cat===selectedCategory);deck=mode==='daily'?pool:mode==='multiverse'?multiverseDeck(levelInfo().level):normalDeck(pool,levelInfo().level);if(profile.hadAllWrong&&!profile.cameBack){profile.cameBack=true;checkAchievements();persist();}roundPoints=[];wrongInRound=0;fastInRound=0;index=0;score=0;currentCorrect=0;gameFinished=false;used={fifty:false,people:false,skip:false};document.querySelectorAll('.lifeline').forEach(x=>{x.classList.remove('used');x.disabled=false});$('#startScreen').classList.remove('active');$('#categoriesScreen').classList.remove('active');$('#achievementsScreen').classList.remove('active');$('#rankingScreen').classList.remove('active');$('#gameScreen').classList.add('active');render();}
+function beginGame(mode='normal'){gameMode=mode;dailyDate=mode==='daily'?dateKey():'';const pool=mode==='daily'?dailyDeck(dailyDate):questions.filter(q=>!selectedCategory||q.cat===selectedCategory);deck=mode==='daily'?pool:mode==='multiverse'?multiverseDeck(levelInfo().level):normalDeck(pool,levelInfo().level);if(profile.hadAllWrong&&!profile.cameBack){profile.cameBack=true;checkAchievements();persist();}roundPoints=[];wrongInRound=0;fastInRound=0;index=0;score=0;currentCorrect=0;gameFinished=false;used={fifty:false,people:false,skip:false};document.querySelectorAll('.lifeline').forEach(x=>{x.classList.remove('used');x.disabled=false});$('#startScreen').classList.remove('active');$('#categoriesScreen').classList.remove('active');$('#achievementsScreen').classList.remove('active');$('#rankingScreen').classList.remove('active');$('#settingsScreen').classList.remove('active');$('#gameScreen').classList.add('active');render();}
 function start(){beginGame('normal');}
 function startMultiverse(){selectedCategory=null;buildCatGrid();beginGame('multiverse');}
 function startDaily(){const today=dateKey();if(profile.daily.completed.includes(today)){toast('Reto diario completado; vuelve mañana.');return;}selectedCategory=null;beginGame('daily');}
@@ -211,7 +285,7 @@ function celebrate(points,bonus){const card=$('.question-card');card.classList.r
 function nextQuestion(){if(roundPoints[index]===undefined)roundPoints[index]=0;if(index<deck.length-1){index++;render()}else end()}
 function answer(i){if(answered||!deck[index])return;answered=true;const q=deck[index];document.querySelectorAll('.answer').forEach(b=>{const bi=+b.dataset.i;b.disabled=true;if(bi===q.c)b.classList.add('correct');else if(bi===i)b.classList.add('wrong');else b.classList.add('dim')});profile.answered++;profile.categories[q.cat]=profile.categories[q.cat]||{answered:0,correct:0};profile.categories[q.cat].answered++;if(i===q.c){const seconds=(performance.now()-questionStartedAt)/1000;if(seconds<3)fastInRound++;profile.correctStreak++;profile.bestCorrectStreak=Math.max(profile.bestCorrectStreak,profile.correctStreak);if(q.retro)profile.retroCorrect++;if(q.d==='DIFÍCIL')profile.hardCorrect++;const bonus=Math.max(0,Math.min(50,Math.round(15-seconds)*5));const points=100+bonus;roundPoints[index]=points;score=Number(score)+points;currentCorrect++;profile.correct++;profile.categories[q.cat].correct++;profile.xp+=120+bonus;toast(`¡Correcto! +${points} puntos${bonus?` (bonus rápido +${bonus})`:''} · +${120+bonus} XP`);celebrate(points,bonus);advanceTimer=setTimeout(nextQuestion,1900)}else{wrongInRound++;profile.correctStreak=0;roundPoints[index]=0;profile.xp+=25;toast('Respuesta incorrecta · +25 XP')}profile.best=Math.max(profile.best,score);$('#liveScore').textContent=score.toLocaleString('es-ES');if(i!==q.c)$('#nextBtn').classList.add('show');updateProfileUI();persist();}
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
-function end(){if(gameFinished)return;gameFinished=true;let dailyBonus=0;profile.games++;profile.xp+=50;profile.bestFastRound=Math.max(profile.bestFastRound,fastInRound);if(currentCorrect===deck.length&&!Object.values(used).some(Boolean))profile.perfectNoJokers=true;if(wrongInRound===deck.length)profile.hadAllWrong=true;if(Object.values(used).every(Boolean))profile.usedAllJokers=true;if(gameMode==='multiverse'){profile.multiverseGames++;if(currentCorrect===deck.length)profile.perfectMultiverse=true;}if(gameMode==='normal'&&currentCorrect>=6&&new Set(deck.map(q=>q.cat)).size===1&&!profile.categoryWins.includes(deck[0].cat))profile.categoryWins.push(deck[0].cat);if(gameMode==='daily'&&!profile.daily.completed.includes(dailyDate)){dailyBonus=250;score+=dailyBonus;profile.xp+=100;profile.daily.completed.push(dailyDate);if(profile.daily.lastCompleted===previousDateKey(dailyDate))profile.daily.streak++;else profile.daily.streak=1;profile.daily.bestStreak=Math.max(profile.daily.bestStreak,profile.daily.streak);profile.daily.lastCompleted=dailyDate;profile.daily.completed=profile.daily.completed.slice(-365);}profile.totalPoints+=score;profile.best=Math.max(profile.best,score);profile.leaderboard.push({score,correct:currentCorrect,date:Date.now(),mode:gameMode});profile.leaderboard.sort((a,b)=>b.score-a.score||b.correct-a.correct);profile.leaderboard=profile.leaderboard.slice(0,10);checkAchievements();persist();updateProfileUI();renderDaily();$('#modal').classList.add('show');$('#finalScore').textContent=score.toLocaleString('es-ES');$('#endTitle').textContent=score>=900?'¡Sabiduría legendaria!':score>=600?'¡Mítico!':'¡Sigue entrenando!';$('#endText').textContent=`puntos ${gameMode==='daily'?'(incluye bonus diario de '+dailyBonus+')':''} · ${currentCorrect}/10 aciertos · +${gameMode==='daily'?150:50} XP de partida · Nivel ${levelInfo().level} · Total acumulado ${profile.totalPoints.toLocaleString('es-ES')}`;$('#roundPoints').innerHTML=roundPoints.map((pts,i)=>`<span><span>Ronda ${i+1}</span><strong>${(pts||0).toLocaleString('es-ES')}</strong></span>`).join('')+(dailyBonus?`<span><span>Bonus reto diario</span><strong>+${dailyBonus}</strong></span>`:'');}
+function end(){if(gameFinished)return;closeSupport(false);gameFinished=true;let dailyBonus=0;profile.games++;profile.xp+=50;profile.bestFastRound=Math.max(profile.bestFastRound,fastInRound);if(currentCorrect===deck.length&&!Object.values(used).some(Boolean))profile.perfectNoJokers=true;if(wrongInRound===deck.length)profile.hadAllWrong=true;if(Object.values(used).every(Boolean))profile.usedAllJokers=true;if(gameMode==='multiverse'){profile.multiverseGames++;if(currentCorrect===deck.length)profile.perfectMultiverse=true;}if(gameMode==='normal'&&currentCorrect>=6&&new Set(deck.map(q=>q.cat)).size===1&&!profile.categoryWins.includes(deck[0].cat))profile.categoryWins.push(deck[0].cat);if(gameMode==='daily'&&!profile.daily.completed.includes(dailyDate)){dailyBonus=250;score+=dailyBonus;profile.xp+=100;profile.daily.completed.push(dailyDate);if(profile.daily.lastCompleted===previousDateKey(dailyDate))profile.daily.streak++;else profile.daily.streak=1;profile.daily.bestStreak=Math.max(profile.daily.bestStreak,profile.daily.streak);profile.daily.lastCompleted=dailyDate;profile.daily.completed=profile.daily.completed.slice(-365);}profile.totalPoints+=score;profile.best=Math.max(profile.best,score);profile.leaderboard.push({score,correct:currentCorrect,date:Date.now(),mode:gameMode});profile.leaderboard.sort((a,b)=>b.score-a.score||b.correct-a.correct);profile.leaderboard=profile.leaderboard.slice(0,10);checkAchievements();persist();updateProfileUI();renderDaily();$('#modal').classList.add('show');$('#finalScore').textContent=score.toLocaleString('es-ES');$('#endTitle').textContent=score>=900?'¡Sabiduría legendaria!':score>=600?'¡Mítico!':'¡Sigue entrenando!';$('#endText').textContent=`puntos ${gameMode==='daily'?'(incluye bonus diario de '+dailyBonus+')':''} · ${currentCorrect}/10 aciertos · +${gameMode==='daily'?150:50} XP de partida · Nivel ${levelInfo().level} · Total acumulado ${profile.totalPoints.toLocaleString('es-ES')}`;$('#roundPoints').innerHTML=roundPoints.map((pts,i)=>`<span><span>Ronda ${i+1}</span><strong>${(pts||0).toLocaleString('es-ES')}</strong></span>`).join('')+(dailyBonus?`<span><span>Bonus reto diario</span><strong>+${dailyBonus}</strong></span>`:'');}
 $('#startBtn').onclick=start;$('#multiverseBtn').onclick=startMultiverse;$('#dailyBtn').onclick=startDaily;$('#nextBtn').onclick=nextQuestion;
 $('#restartBtn').onclick=()=>{$('#modal').classList.remove('show');if(gameMode==='multiverse')startMultiverse();else start()};
 
@@ -310,14 +384,41 @@ function renderCategoryCards(){
   document.querySelectorAll('[data-play-category]').forEach(b=>b.onclick=()=>{selectedCategory=b.dataset.playCategory;buildCatGrid();renderCategoryCards();toast(`Partida: ${categories[selectedCategory].name}`);start();});
 }
 function renderRankingCards(){const rows=[...profile.leaderboard].sort((a,b)=>b.score-a.score||b.correct-a.correct);$('#rankingCards').innerHTML=rows.length?rows.map((r,i)=>`<article class="achievement-card${i===0?' unlocked':''}"><div class="badge">${i===0?'🏆':'🎮'}</div><h3>${i+1}.ª partida · ${r.mode==='daily'?'Reto diario':r.mode==='multiverse'?'Multiverso':'Partida clásica'}</h3><p>${r.correct}/10 aciertos · ${new Date(r.date).toLocaleDateString('es-ES')}</p><small>${r.score.toLocaleString('es-ES')} PUNTOS</small></article>`).join(''):'<p>Aún no hay partidas registradas.</p>';}
+
+const supportMessages={
+  assistance:{title:'¡Refuerzos en camino!',copy:'El centro de asistencia está cargando sus superpoderes. Todavía no podemos recibir solicitudes. Mientras tanto, consulta el Manual del friki.'},
+  bug:{title:'¡Un bug salvaje apareció!',copy:'Estamos preparando la herramienta para reportar errores y preguntas incorrectas. Por ahora no se puede enviar ningún aviso desde aquí.'},
+  suggestion:{title:'¡Ideas del multiverso!',copy:'Pronto podrás enviarnos propuestas de preguntas, categorías y nuevas funciones. Este canal aún no está operativo.'}
+};
+let supportTrigger=null;
+function closeSupport(restoreFocus=true){
+  if(!$('#supportModal').classList.contains('show'))return;
+  $('#supportModal').classList.remove('show');
+  document.body.classList.remove('support-open');
+  document.querySelector('.shell').inert=false;
+  if(restoreFocus)supportTrigger?.focus({preventScroll:true});
+  supportTrigger=null;
+}
+function openSupport(button){
+  const copy=supportMessages[button.dataset.support];if(!copy)return;
+  supportTrigger=button;$('#supportTitle').textContent=copy.title;$('#supportCopy').textContent=copy.copy;
+  document.querySelector('.shell').inert=true;document.body.classList.add('support-open');
+  $('#supportModal').classList.add('show');$('#closeSupport').focus();
+}
+document.querySelectorAll('[data-support]').forEach(b=>b.onclick=()=>openSupport(b));
+$('#closeSupport').onclick=()=>closeSupport();
+$('#supportModal').onclick=e=>{if(e.target.id==='supportModal')closeSupport()};
+$('#supportModal').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeSupport()}else if(e.key==='Tab'){e.preventDefault();$('#closeSupport').focus()}});
+
 function showView(view){
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
-  ['startScreen','gameScreen','categoriesScreen','achievementsScreen','rankingScreen'].forEach(id=>$('#'+id).classList.remove('active'));
+  ['startScreen','gameScreen','categoriesScreen','achievementsScreen','rankingScreen','settingsScreen'].forEach(id=>$('#'+id).classList.remove('active'));
   if(view==='categories'){renderCategoryCards();$('#categoriesScreen').classList.add('active');}
   else if(view==='achievements'){renderAchievements();$('#achievementsScreen').classList.add('active');}
   else if(view==='ranking'){renderRankingCards();$('#rankingScreen').classList.add('active');}
   else if(view==='game'){if(deck.length&&gameFinished===false)$('#gameScreen').classList.add('active');else $('#startScreen').classList.add('active');}
-  else{toast('Ajustes estarán disponibles próximamente');$('#startScreen').classList.add('active');}
+  else if(view==='settings'){$('#settingsScreen').classList.add('active');}
+  else{$('#startScreen').classList.add('active');}
 }
 document.querySelectorAll('.nav button[data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view));
 function updateProfileUI(){const li=levelInfo(),levelEl=$('#levelLabel'),xpLabel=$('#xpLabel'),totalPointsEl=$('#totalPointsLabel'),summaryLevel=$('#summaryLevel'),summaryPoints=$('#summaryPoints');if(levelEl)levelEl.textContent=`🔥 Nivel ${li.level}`;if(xpLabel)xpLabel.textContent=`XP ${profile.xp.toLocaleString('es-ES')}`;if(totalPointsEl)totalPointsEl.textContent=`Puntos acumulados: ${profile.totalPoints.toLocaleString('es-ES')}`;if(summaryLevel)summaryLevel.textContent=li.level.toLocaleString('es-ES');if(summaryPoints)summaryPoints.textContent=profile.totalPoints.toLocaleString('es-ES');const xpEl=document.getElementById('levelProgress');if(xpEl)xpEl.style.width=li.pct+'%';renderRanking();buildCatGrid();renderCategoryCards();}
