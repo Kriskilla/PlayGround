@@ -142,6 +142,45 @@
     .question-card.temporal-warp { animation:temporal-warp .48s ease-out; }
     @keyframes temporal-warp { 0% { transform:scale(.94) skewX(-5deg); opacity:.45; box-shadow:7px 7px 0 #df006b; } 100% { transform:none; opacity:1; } }
     @media(prefers-reduced-motion:reduce) { .question-card.temporal-warp { animation:none; } }
+
+    /* Mobile game viewport: the question scrolls, the action dock never does. */
+    @media(max-width:760px) {
+      .rail { height:calc(68px + env(safe-area-inset-bottom,0px)); padding-bottom:calc(7px + env(safe-area-inset-bottom,0px)); }
+      body.game-layout { overflow:hidden; }
+      body.game-layout .shell { height:100vh; height:100dvh; min-height:0; overflow:hidden; }
+      body.game-layout main { display:flex; flex-direction:column; flex:1 1 auto; min-height:0; padding:10px 14px calc(74px + env(safe-area-inset-bottom,0px)); }
+      body.game-layout .score-panel { display:none; }
+      body.game-layout .topbar { flex:0 0 auto; min-height:43px; margin-bottom:6px; }
+      #gameScreen.active { display:flex; flex-direction:column; flex:1 1 auto; min-height:0; overflow:hidden; }
+      #gameScreen .game-scroll { flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; padding:2px 6px 9px; margin:0; scrollbar-width:thin; }
+      #gameScreen .game-head { align-items:center; gap:8px; margin-bottom:10px; }
+      #gameScreen .category-pill { padding:5px 8px; min-width:0; line-height:1.2; overflow-wrap:anywhere; }
+      #gameScreen .category-dot { width:27px; height:27px; flex:none; }
+      #gameScreen .round { white-space:nowrap; flex:none; font-size:11px; }
+      #gameScreen .round strong { font-size:20px; }
+      #gameScreen .progress { margin-bottom:13px; }
+      #gameScreen .question-card { min-height:0; padding:15px 15px 16px; }
+      #gameScreen .question-card h2 { font-size:clamp(18px,5.3vw,23px); line-height:1.22; margin:10px 0 1px; overflow-wrap:anywhere; }
+      #gameScreen .answers { gap:8px; margin-top:13px; }
+      #gameScreen .answer { min-height:48px; padding:7px 10px; gap:9px; line-height:1.25; overflow-wrap:anywhere; }
+      #gameScreen .answer .letter { flex:0 0 30px; height:30px; font-size:16px; }
+      #gameScreen .answer > span:last-child { min-width:0; overflow-wrap:anywhere; }
+      #gameScreen .bottom-bar { flex:0 0 auto; margin:0; padding:7px 2px 0; gap:5px 10px; background:var(--paper); border-top:1px solid #ded8c9; }
+      #gameScreen .lifeline-wrap { gap:4px; }
+      #gameScreen .lifeline-label { line-height:1.1; }
+      #gameScreen .lifeline { min-height:46px; gap:2px; padding:4px 2px; }
+      #gameScreen .lifeline b { font-size:clamp(10px,2.7vw,12px); line-height:1.15; }
+      #gameScreen .score-live { align-self:center; font-size:10px; }
+      #gameScreen .score-live strong { font-size:22px; }
+      #gameScreen .next { min-height:40px; height:40px; padding:0 13px; }
+      body.game-layout .toast { top:58px; bottom:auto; max-width:calc(100% - 24px); pointer-events:none; opacity:0; transform:translate(-50%,-8px); }
+      body.game-layout .toast:not(.show) { visibility:hidden; }
+      body.game-layout .toast.show { opacity:1; transform:translate(-50%,0); }
+    }
+    @media(max-width:360px) {
+      body.game-layout main { padding-left:9px; padding-right:9px; }
+      #gameScreen .lifelines { gap:4px; }
+    }
 </style>
 </head>
 <body>
@@ -207,10 +246,12 @@
         </div>
       </section>
       <section id="gameScreen" class="screen">
+        <div class="game-scroll" id="gameScroll">
         <div class="game-head"><div class="category-pill"><div class="category-dot" id="catDot">🎬</div><span id="catName">Cine & Series</span></div><div class="round">PREGUNTA <strong id="roundNum">01</strong> / 10</div></div>
         <div class="progress"><span id="progress"></span></div>
         <article class="question-card"><div class="difficulty" id="difficulty">DIFICULTAD · NORMAL</div><h2 id="questionText">Cargando pregunta...</h2></article>
         <div class="answers" id="answers"></div>
+        </div>
         <div class="bottom-bar"><div class="lifeline-wrap"><div class="lifeline-label">Usar comodín</div><div class="lifelines"><button class="lifeline" id="fifty" aria-label="Comodín 50:50"><span>50</span><b>50</b></button><button class="lifeline" id="people" aria-label="Comodín Voto del público"><span>👥</span><b>Público</b></button><button class="lifeline" id="skip" title="Cambiar pregunta" aria-label="Comodín Cambiar pregunta"><span>🔄</span><b>Cambiar</b></button><button class="lifeline" id="rewind" type="button" disabled title="Rebobinar: disponible después de fallar" aria-label="Comodín Rebobinar, disponible después de fallar"><span>⏪</span><b>Rebobinar</b></button></div></div><div class="score-live">PUNTOS<strong id="liveScore">0</strong></div><button class="next" id="nextBtn">Siguiente →</button></div>
       </section>
     </main>
@@ -290,11 +331,11 @@ function dailyDeck(key){let seed=0;for(const ch of key)seed=(seed*31+ch.charCode
 function difficultyOrder(level){return level<=2?['FÁCIL','NORMAL','DIFÍCIL']:level<=5?['NORMAL','FÁCIL','DIFÍCIL']:['DIFÍCIL','NORMAL','FÁCIL'];}
 function normalDeck(pool,level){const result=[];for(const d of difficultyOrder(level)){result.push(...shuffle(pool.filter(q=>q.d===d)).slice(0,Math.max(0,10-result.length)));if(result.length===10)break;}return shuffle(result);}
 function multiverseDeck(level){return shuffle(Object.keys(categories).map(cat=>{const pool=questions.filter(q=>q.cat===cat);for(const d of difficultyOrder(level)){const candidates=pool.filter(q=>q.d===d);if(candidates.length)return shuffle(candidates)[0];}return null;}).filter(Boolean));}
-function beginGame(mode='normal'){gameMode=mode;dailyDate=mode==='daily'?dateKey():'';const pool=mode==='daily'?dailyDeck(dailyDate):questions.filter(q=>!selectedCategory||q.cat===selectedCategory);deck=mode==='daily'?pool:mode==='multiverse'?multiverseDeck(levelInfo().level):normalDeck(pool,levelInfo().level);if(profile.hadAllWrong&&!profile.cameBack){profile.cameBack=true;checkAchievements();persist();}roundPoints=[];wrongInRound=0;fastInRound=0;lastWrong=null;retiredQuestions=[];index=0;score=0;currentCorrect=0;gameFinished=false;used={fifty:false,people:false,skip:false,rewind:false};document.querySelectorAll('.lifeline').forEach(x=>{x.classList.remove('used');x.disabled=false});$('#startScreen').classList.remove('active');$('#categoriesScreen').classList.remove('active');$('#achievementsScreen').classList.remove('active');$('#rankingScreen').classList.remove('active');$('#settingsScreen').classList.remove('active');$('#gameScreen').classList.add('active');render();}
+function beginGame(mode='normal'){gameMode=mode;dailyDate=mode==='daily'?dateKey():'';const pool=mode==='daily'?dailyDeck(dailyDate):questions.filter(q=>!selectedCategory||q.cat===selectedCategory);deck=mode==='daily'?pool:mode==='multiverse'?multiverseDeck(levelInfo().level):normalDeck(pool,levelInfo().level);if(profile.hadAllWrong&&!profile.cameBack){profile.cameBack=true;checkAchievements();persist();}roundPoints=[];wrongInRound=0;fastInRound=0;lastWrong=null;retiredQuestions=[];index=0;score=0;currentCorrect=0;gameFinished=false;used={fifty:false,people:false,skip:false,rewind:false};document.querySelectorAll('.lifeline').forEach(x=>{x.classList.remove('used');x.disabled=false});$('#startScreen').classList.remove('active');$('#categoriesScreen').classList.remove('active');$('#achievementsScreen').classList.remove('active');$('#rankingScreen').classList.remove('active');$('#settingsScreen').classList.remove('active');$('#gameScreen').classList.add('active');document.body.classList.add('game-layout');window.scrollTo(0,0);render();}
 function start(){beginGame('normal');}
 function startMultiverse(){selectedCategory=null;buildCatGrid();beginGame('multiverse');}
 function startDaily(){const today=dateKey();if(profile.daily.completed.includes(today)){toast('Reto diario completado; vuelve mañana.');return;}selectedCategory=null;beginGame('daily');}
-function render(){if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null}answered=false;lastWrong=null;syncLifelines();questionStartedAt=performance.now();const q=deck[index],c=categories[q.cat];$('#roundNum').textContent=String(index+1).padStart(2,'0');$('#roundNum').parentElement.innerHTML=`PREGUNTA <strong id="roundNum">${String(index+1).padStart(2,'0')}</strong> / ${deck.length}`;$('#progress').style.width=((index+1)/deck.length*100)+'%';$('#catName').textContent=c.name;$('#catDot').textContent=c.icon;$('#catDot').style.background=c.color;const li=levelInfo();$('#difficulty').textContent='NIVEL '+li.level+' · DIFICULTAD · '+q.d;$('#questionText').textContent=q.q;$('#nextBtn').classList.remove('show');$('#liveScore').textContent=score.toLocaleString('es-ES');$('#answers').replaceChildren(...q.a.map((a,i)=>{const b=document.createElement('button');b.className='answer';b.dataset.i=i;const letter=document.createElement('span');letter.className='letter';letter.textContent=letters[i];const label=document.createElement('span');label.textContent=a;b.append(letter,label);b.onclick=()=>answer(i);return b;}));}
+function render(){if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null}answered=false;lastWrong=null;$('#gameScroll').scrollTop=0;$('.question-card').classList.remove('celebrate','temporal-warp');syncLifelines();questionStartedAt=performance.now();const q=deck[index],c=categories[q.cat];$('#roundNum').textContent=String(index+1).padStart(2,'0');$('#roundNum').parentElement.innerHTML=`PREGUNTA <strong id="roundNum">${String(index+1).padStart(2,'0')}</strong> / ${deck.length}`;$('#progress').style.width=((index+1)/deck.length*100)+'%';$('#catName').textContent=c.name;$('#catDot').textContent=c.icon;$('#catDot').style.background=c.color;const li=levelInfo();$('#difficulty').textContent='NIVEL '+li.level+' · DIFICULTAD · '+q.d;$('#questionText').textContent=q.q;$('#nextBtn').classList.remove('show');$('#liveScore').textContent=score.toLocaleString('es-ES');$('#answers').replaceChildren(...q.a.map((a,i)=>{const b=document.createElement('button');b.className='answer';b.dataset.i=i;const letter=document.createElement('span');letter.className='letter';letter.textContent=letters[i];const label=document.createElement('span');label.textContent=a;b.append(letter,label);b.onclick=()=>answer(i);return b;}));}
 function playWinSound(){try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;const ctx=new Ctx(),now=ctx.currentTime,style=Math.floor(Math.random()*4);const melodies=[[880,988,1047],[659,784,988],[523,659,784],[784,1047,1319]];melodies[style].forEach((f,n)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=n===1?'square':'triangle';o.frequency.setValueAtTime(f,now+n*.09);g.gain.setValueAtTime(.0001,now+n*.09);g.gain.exponentialRampToValueAtTime(.12,now+n*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,now+n*.09+.16);o.connect(g).connect(ctx.destination);o.start(now+n*.09);o.stop(now+n*.09+.18)});setTimeout(()=>ctx.close(),1000)}catch(e){}}
 function celebrate(points,bonus){const card=$('.question-card');card.classList.remove('celebrate');void card.offsetWidth;card.classList.add('celebrate');playWinSound();const burst=$('#answerBurst'),colors=['#ff4fa3','#ffd84d','#6c78ff','#61d39a','#ff6767'];for(let i=0;i<70;i++){const c=document.createElement('i');c.className='confetti';c.style.left=(Math.random()*100)+'%';c.style.background=colors[i%colors.length];c.style.animationDelay=(Math.random()*.45)+'s';c.style.animationDuration=(1.2+Math.random()*1.2)+'s';burst.appendChild(c)}setTimeout(()=>burst.innerHTML='',2200);const pop=document.createElement('div');pop.className='score-pop';pop.textContent=`+${points} ${bonus?`· BONUS +${bonus}`:''}`;document.body.appendChild(pop);setTimeout(()=>pop.remove(),1400)}
 function nextQuestion(){if(roundPoints[index]===undefined)roundPoints[index]=0;if(index<deck.length-1){index++;render()}else end()}
@@ -495,6 +536,7 @@ function showView(view){
   else if(view==='game'){if(deck.length&&gameFinished===false)$('#gameScreen').classList.add('active');else $('#startScreen').classList.add('active');}
   else if(view==='settings'){$('#settingsScreen').classList.add('active');}
   else{$('#startScreen').classList.add('active');}
+  document.body.classList.toggle('game-layout',$('#gameScreen').classList.contains('active'));window.scrollTo(0,0);
 }
 document.querySelectorAll('.nav button[data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view));
 function updateProfileUI(){const li=levelInfo(),levelEl=$('#levelLabel'),xpLabel=$('#xpLabel'),totalPointsEl=$('#totalPointsLabel'),summaryLevel=$('#summaryLevel'),summaryPoints=$('#summaryPoints');if(levelEl)levelEl.textContent=`🔥 Nivel ${li.level}`;if(xpLabel)xpLabel.textContent=`XP ${profile.xp.toLocaleString('es-ES')}`;if(totalPointsEl)totalPointsEl.textContent=`Puntos acumulados: ${profile.totalPoints.toLocaleString('es-ES')}`;if(summaryLevel)summaryLevel.textContent=li.level.toLocaleString('es-ES');if(summaryPoints)summaryPoints.textContent=profile.totalPoints.toLocaleString('es-ES');const xpEl=document.getElementById('levelProgress');if(xpEl)xpEl.style.width=li.pct+'%';renderRanking();buildCatGrid();renderCategoryCards();}
