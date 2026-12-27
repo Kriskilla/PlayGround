@@ -68,6 +68,28 @@
     @media(max-width:760px) {
       .mobile-wordmark { font-size:clamp(30px,8.5vw,40px); }
     }
+
+    /* Voto del público: resultados visibles hasta confirmar. */
+    body.audience-open { overflow:hidden; }
+    #audienceModal { padding:12px; }
+    .audience-card { width:min(440px,100%); max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px); overflow:auto; padding:clamp(16px,4vw,25px); box-shadow:5px 5px 0 var(--ink); }
+    .audience-card h2 { font-size:clamp(25px,6.8vw,33px); line-height:1.12; margin:9px 0 5px; }
+    .audience-status { font-size:13px; font-weight:700; color:#5d5b55; margin:8px 0 15px; }
+    .audience-results { display:grid; gap:9px; text-align:left; }
+    .audience-row { background:white; border:2px solid #dedbd2; border-radius:12px; padding:9px 11px; }
+    .audience-row.is-leading { border-color:#df006b; box-shadow:2px 2px 0 #df006b; }
+    .audience-row.is-eliminated { opacity:.65; }
+    .audience-row-head { display:flex; align-items:center; gap:8px; margin-bottom:7px; }
+    .audience-row .letter { flex:0 0 27px; height:27px; font-size:15px; }
+    .audience-option { flex:1; min-width:0; font-size:13px; line-height:1.3; font-weight:800; overflow-wrap:anywhere; }
+    .audience-percent { flex-shrink:0; min-width:40px; text-align:right; font:20px/1 'Anton',sans-serif; font-variant-numeric:tabular-nums; }
+    .audience-track { height:11px; background:#ece8dc; border-radius:10px; overflow:hidden; }
+    .audience-fill { display:block; height:100%; width:0; border-radius:10px; background:var(--yellow); transition:width .15s ease-out; }
+    .audience-row.is-leading .audience-fill { background:#df006b; }
+    .audience-card .modal-actions { margin-top:17px; }
+    .audience-card .modal-actions button { width:100%; min-height:46px; height:auto; padding:9px 12px; }
+    .audience-card .modal-actions button:disabled { opacity:.55; cursor:wait; }
+    @media(prefers-reduced-motion:reduce) { .audience-fill { transition:none; } }
 </style>
 </head>
 <body>
@@ -120,6 +142,16 @@
   <div class="toast" id="toast" aria-live="polite"></div>
   <div class="answer-burst" id="answerBurst" aria-hidden="true"></div>
   <div class="modal" id="jokerModal" role="dialog" aria-modal="true" aria-labelledby="jokerTitle"><div class="modal-card"><div class="hero-badge">COMODÍN</div><h2 id="jokerTitle">Usar comodín</h2><p id="jokerDescription" class="modal-copy"></p><div class="modal-actions"><button id="cancelJoker">Cancelar</button><button class="primary" id="confirmJoker">Usar comodín</button></div></div></div>
+
+  <div class="modal" id="audienceModal" role="dialog" aria-modal="true" aria-labelledby="audienceTitle" aria-describedby="audienceStatus">
+    <div class="modal-card audience-card" tabindex="-1">
+      <div class="hero-badge">👥 COMODÍN DEL PÚBLICO</div>
+      <h2 id="audienceTitle">¿Qué opina el público?</h2>
+      <p class="audience-status" id="audienceStatus" role="status">Votación simulada en directo…</p>
+      <div class="audience-results" id="audienceResults" aria-label="Resultados de la votación"></div>
+      <div class="modal-actions"><button class="primary" id="acceptAudience" disabled>Aceptar y continuar</button></div>
+    </div>
+  </div>
   <div class="modal" id="modal"><div class="modal-card"><div class="hero-badge">PARTIDA FINALIZADA · PROGRESO GUARDADO</div><h2 id="endTitle">¡Buen trabajo!</h2><div class="big-score" id="finalScore">0</div><p id="endText">puntos conseguidos</p><details class="round-breakdown"><summary>Ver puntos por ronda</summary><div class="round-points" id="roundPoints"></div></details><div class="modal-actions"><button class="primary" id="restartBtn">Otra partida</button></div></div></div>
 
 <script src="questions.js"></script>
@@ -182,11 +214,90 @@ function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show')
 function end(){if(gameFinished)return;gameFinished=true;let dailyBonus=0;profile.games++;profile.xp+=50;profile.bestFastRound=Math.max(profile.bestFastRound,fastInRound);if(currentCorrect===deck.length&&!Object.values(used).some(Boolean))profile.perfectNoJokers=true;if(wrongInRound===deck.length)profile.hadAllWrong=true;if(Object.values(used).every(Boolean))profile.usedAllJokers=true;if(gameMode==='multiverse'){profile.multiverseGames++;if(currentCorrect===deck.length)profile.perfectMultiverse=true;}if(gameMode==='normal'&&currentCorrect>=6&&new Set(deck.map(q=>q.cat)).size===1&&!profile.categoryWins.includes(deck[0].cat))profile.categoryWins.push(deck[0].cat);if(gameMode==='daily'&&!profile.daily.completed.includes(dailyDate)){dailyBonus=250;score+=dailyBonus;profile.xp+=100;profile.daily.completed.push(dailyDate);if(profile.daily.lastCompleted===previousDateKey(dailyDate))profile.daily.streak++;else profile.daily.streak=1;profile.daily.bestStreak=Math.max(profile.daily.bestStreak,profile.daily.streak);profile.daily.lastCompleted=dailyDate;profile.daily.completed=profile.daily.completed.slice(-365);}profile.totalPoints+=score;profile.best=Math.max(profile.best,score);profile.leaderboard.push({score,correct:currentCorrect,date:Date.now(),mode:gameMode});profile.leaderboard.sort((a,b)=>b.score-a.score||b.correct-a.correct);profile.leaderboard=profile.leaderboard.slice(0,10);checkAchievements();persist();updateProfileUI();renderDaily();$('#modal').classList.add('show');$('#finalScore').textContent=score.toLocaleString('es-ES');$('#endTitle').textContent=score>=900?'¡Sabiduría legendaria!':score>=600?'¡Mítico!':'¡Sigue entrenando!';$('#endText').textContent=`puntos ${gameMode==='daily'?'(incluye bonus diario de '+dailyBonus+')':''} · ${currentCorrect}/10 aciertos · +${gameMode==='daily'?150:50} XP de partida · Nivel ${levelInfo().level} · Total acumulado ${profile.totalPoints.toLocaleString('es-ES')}`;$('#roundPoints').innerHTML=roundPoints.map((pts,i)=>`<span><span>Ronda ${i+1}</span><strong>${(pts||0).toLocaleString('es-ES')}</strong></span>`).join('')+(dailyBonus?`<span><span>Bonus reto diario</span><strong>+${dailyBonus}</strong></span>`:'');}
 $('#startBtn').onclick=start;$('#multiverseBtn').onclick=startMultiverse;$('#dailyBtn').onclick=startDaily;$('#nextBtn').onclick=nextQuestion;
 $('#restartBtn').onclick=()=>{$('#modal').classList.remove('show');if(gameMode==='multiverse')startMultiverse();else start()};
-const jokerDescriptions={fifty:'Elimina automáticamente dos respuestas incorrectas y deja el 50:50.',people:'Consulta una estimación del público para ver qué respuesta considera más probable.',skip:'Pasa directamente a la siguiente pregunta sin afectar tus puntos.'};
+
+/* El público es una simulación local. Cada reparto suma exactamente 100. */
+function distributeAudience(indices,total=100){
+  const out=[0,0,0,0]; if(!indices.length)return out;
+  const weights=indices.map(()=>0.25+Math.random()), sum=weights.reduce((a,b)=>a+b,0);
+  const fractions=weights.map((w,i)=>({i:indices[i],value:w/sum*total}));
+  fractions.forEach(r=>out[r.i]=Math.floor(r.value));
+  let remaining=total-out.reduce((a,b)=>a+b,0);
+  fractions.sort((a,b)=>(b.value%1)-(a.value%1));
+  for(let i=0;i<remaining;i++)out[fractions[i%fractions.length].i]++;
+  return out;
+}
+let audienceOpenedAt=null;
+function openAudience(){
+  const q=deck[index],modal=$('#audienceModal'),status=$('#audienceStatus'),results=$('#audienceResults'),accept=$('#acceptAudience');
+  const active=[...document.querySelectorAll('.answer')].filter(b=>!b.disabled).map(b=>+b.dataset.i);
+  const correctVote=52+Math.floor(Math.random()*31);
+  const finalVotes=distributeAudience(active.filter(i=>i!==q.c),100-correctVote);
+  finalVotes[q.c]=correctVote;
+  const rows=q.a.map((option,i)=>{
+    const row=document.createElement('div');row.className='audience-row'+(active.includes(i)?'':' is-eliminated');
+    const head=document.createElement('div');head.className='audience-row-head';
+    const letter=document.createElement('span');letter.className='letter';letter.textContent=letters[i];
+    const label=document.createElement('span');label.className='audience-option';label.textContent=option;
+    const percent=document.createElement('span');percent.className='audience-percent';percent.textContent='0%';
+    const track=document.createElement('div');track.className='audience-track';track.setAttribute('aria-hidden','true');
+    const fill=document.createElement('span');fill.className='audience-fill';
+    head.append(letter,label,percent);track.append(fill);row.append(head,track);
+    return {row,percent,fill,i};
+  });
+  results.replaceChildren(...rows.map(r=>r.row));
+  status.textContent='Votación simulada en directo…';
+  accept.disabled=true;
+  audienceOpenedAt=performance.now();
+  document.querySelector('.shell').inert=true;
+  document.body.classList.add('audience-open');
+  modal.classList.add('show');
+  modal.querySelector('.audience-card').focus();
+  function paint(votes,final=false){
+    rows.forEach(r=>{r.percent.textContent=votes[r.i]+'%';r.fill.style.width=votes[r.i]+'%';r.row.classList.toggle('is-leading',final&&r.i===q.c);});
+  }
+  function finish(){
+    paint(finalVotes,true);
+    const sorted=[...rows].sort((a,b)=>finalVotes[b.i]-finalVotes[a.i]||a.i-b.i);
+    results.replaceChildren(...sorted.map(r=>r.row));
+    status.textContent='Votación simulada finalizada · '+letters[sorted[0].i]+' lidera con el '+finalVotes[sorted[0].i]+'%';
+    accept.disabled=false;accept.focus({preventScroll:true});
+  }
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){finish();return;}
+  paint(distributeAudience(active));
+  let ticks=0;
+  const interval=setInterval(()=>{
+    if(++ticks>=16){clearInterval(interval);finish();return;}
+    const noise=distributeAudience(active);
+    const progress=Math.max(0,(ticks-4)/12);
+    const mixed=noise.map((v,i)=>v*(1-progress)+finalVotes[i]*progress);
+    const rounded=mixed.map(Math.floor);
+    const order=[...active].sort((a,b)=>(mixed[b]-rounded[b])-(mixed[a]-rounded[a]));
+    const remainder=100-rounded.reduce((a,b)=>a+b,0);
+    for(let i=0;i<remainder;i++)rounded[order[i%order.length]]++;
+    paint(rounded);
+  },150);
+}
+$('#acceptAudience').onclick=()=>{
+  if($('#acceptAudience').disabled||audienceOpenedAt===null)return;
+  questionStartedAt+=performance.now()-audienceOpenedAt;
+  audienceOpenedAt=null;
+  $('#audienceModal').classList.remove('show');
+  document.body.classList.remove('audience-open');
+  document.querySelector('.shell').inert=false;
+  document.querySelector('.answer:not(:disabled)')?.focus({preventScroll:true});
+};
+$('#audienceModal').addEventListener('keydown',e=>{
+  if(e.key==='Tab'||e.key==='Escape'){
+    e.preventDefault();
+    if(!$('#acceptAudience').disabled)$('#acceptAudience').focus();
+  }
+});
+
+const jokerDescriptions={fifty:'Elimina automáticamente dos respuestas incorrectas y deja el 50:50.',people:'Consulta la votación simulada del público y descubre cómo se reparten los votos entre las cuatro respuestas.',skip:'Pasa directamente a la siguiente pregunta sin afectar tus puntos.'};
 function openJoker(type){if(used[type]||answered)return;pendingJoker=type;$('#jokerDescription').textContent=jokerDescriptions[type];$('#jokerModal').classList.add('show');$('#confirmJoker').focus()}
 $('#cancelJoker').onclick=()=>{$('#jokerModal').classList.remove('show');pendingJoker=null};
 $('#jokerModal').onclick=e=>{if(e.target.id==='jokerModal'){$('#jokerModal').classList.remove('show');pendingJoker=null}};
-$('#confirmJoker').onclick=()=>{const type=pendingJoker;if(!type)return;$('#jokerModal').classList.remove('show');pendingJoker=null;if(type==='fifty'){used.fifty=true;$('#fifty').classList.add('used');$('#fifty').disabled=true;const q=deck[index];let removed=0;document.querySelectorAll('.answer').forEach(b=>{if(+b.dataset.i!==q.c&&removed<2){b.classList.add('dim');b.disabled=true;removed++}});toast('Comodín 50:50 aplicado')}else if(type==='people'){used.people=true;$('#people').classList.add('used');$('#people').disabled=true;const q=deck[index],correctVote=52+Math.floor(Math.random()*31);toast(`Público: ${q.a[q.c]} (${correctVote}% de votos)`)}else{used.skip=true;$('#skip').classList.add('used');$('#skip').disabled=true;profile.correctStreak=0;persist();nextQuestion()}};
+$('#confirmJoker').onclick=()=>{const type=pendingJoker;if(!type)return;$('#jokerModal').classList.remove('show');pendingJoker=null;if(type==='fifty'){used.fifty=true;$('#fifty').classList.add('used');$('#fifty').disabled=true;const q=deck[index];let removed=0;document.querySelectorAll('.answer').forEach(b=>{if(+b.dataset.i!==q.c&&removed<2){b.classList.add('dim');b.disabled=true;removed++}});toast('Comodín 50:50 aplicado')}else if(type==='people'){used.people=true;$('#people').classList.add('used');$('#people').disabled=true;openAudience()}else{used.skip=true;$('#skip').classList.add('used');$('#skip').disabled=true;profile.correctStreak=0;persist();nextQuestion()}};
 $('#fifty').onclick=()=>openJoker('fifty');
 $('#people').onclick=()=>openJoker('people');
 $('#skip').onclick=()=>openJoker('skip');
