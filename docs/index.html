@@ -354,10 +354,15 @@ body.exit-open { overflow:hidden; }
 
 /* El portal de regreso vive junto al marcador, sin anteponerse a FRIKIQ. */
 .topbar-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;}
-.portal-button{background:#24212e;border:2px solid var(--ink);box-shadow:2px 2px 0 #df006b;border-radius:12px;overflow:hidden;}
-.portal-button:hover{background:#3d3049;}
-.portal-ring{width:29px;height:29px;display:grid;place-items:center;line-height:1;border:2px solid #ff69b4;border-radius:50%;box-shadow:0 0 0 2px #742bb4,inset 0 0 8px #f32c91;color:#fff4fb;font-family:Arial,sans-serif;font-size:23px;font-weight:900;transform:rotate(-12deg);}
-.portal-button:hover .portal-ring{transform:rotate(12deg);}
+
+.portal-button{background:#12101f;border:2px solid var(--ink);box-shadow:2px 2px 0 #df006b;border-radius:12px;overflow:hidden;}
+.portal-button:hover{background:#302345;}
+.portal-ring{position:relative;isolation:isolate;width:30px;height:33px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:conic-gradient(from 25deg,#fbd0ff 0deg,#ff4fa3 48deg,#7446ff 105deg,#7efaff 155deg,#6e3af5 210deg,#ff4fa3 270deg,#fff1ad 315deg,#fbd0ff 360deg);box-shadow:0 0 5px #ff4fa3,0 0 2px #8dfaff;transition:filter .15s,transform .15s;}
+.portal-ring::before{content:"";position:absolute;inset:3px;border-radius:50%;background:radial-gradient(ellipse at 50% 47%,#8d5be8 0%,#3b246a 43%,#0b102b 75%);box-shadow:inset 0 0 4px #a9fcff,0 0 1px #fff;z-index:0;}
+.portal-ring::after{content:"";position:absolute;bottom:3px;left:50%;width:18px;height:10px;transform:translateX(-50%);background:linear-gradient(to bottom,#c4b8ff99,#76edffcc 70%,#fff5b4);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);opacity:.85;z-index:1;}
+.portal-house{position:relative;z-index:2;width:13px;height:13px;margin-top:-3px;background:#fff7d5;clip-path:polygon(50% 0,100% 42%,86% 42%,86% 100%,14% 100%,14% 42%,0 42%);filter:drop-shadow(0 0 2px #fff);display:block;}
+.portal-house::after{content:"";position:absolute;left:40%;bottom:0;width:25%;height:43%;background:#492667;border-radius:1px 1px 0 0;}
+.portal-button:hover .portal-ring{filter:brightness(1.25);transform:scale(1.05);}
 body.daily-countdown-open{overflow:hidden;}
 #dailyCountdownModal{padding:12px;}
 .daily-countdown-card{width:min(440px,100%);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;padding:clamp(18px,4vw,27px);}
@@ -368,8 +373,8 @@ body.daily-countdown-open{overflow:hidden;}
 .daily-clock small{font-size:9px;letter-spacing:1px;font-weight:800;color:#f5f1e8;}
 .daily-clock>span{font:26px/1 'Anton',Impact,sans-serif;align-self:start;}
 .daily-countdown-note{color:#5d5b55;font-size:13px;font-weight:700;}
-@media(max-width:760px){.topbar-actions{gap:6px;}.portal-ring{width:27px;height:27px;font-size:21px;}.topbar-left{flex:1;}}
-@media(max-width:350px){.topbar-actions{gap:5px;}.portal-ring{width:24px;height:24px;font-size:19px;}}
+@media(max-width:760px){.topbar-actions{gap:6px;} .portal-ring{width:28px;height:31px;}.topbar-left{flex:1;}}
+@media(max-width:350px){.topbar-actions{gap:5px;} .portal-ring{width:25px;height:29px;}.portal-house{width:11px;height:12px;}}
 </style>
 </head>
 <body>
@@ -388,7 +393,7 @@ body.daily-countdown-open{overflow:hidden;}
     </aside>
 
     <main>
-      <div class="topbar"><div class="topbar-left"><h1><span class="desktop-title">DESAFÍA TU SABER <em>Temporada 4</em></span><span class="mobile-wordmark">FRIKI<span class="brand-q">Q</span></span></h1></div><div class="topbar-actions"><button type="button" class="home-button portal-button" id="homeBtn" aria-label="Volver al selector de modos" title="Portal de regreso · Inicio" hidden><span class="portal-ring" aria-hidden="true">↶</span></button><div class="progress-summary" aria-live="polite"><div><small id="summaryLevelLabel">Nivel</small><strong id="summaryLevel">1</strong></div><div><small>Total acumulado</small><strong class="summary-total" id="summaryPoints">0</strong></div></div></div></div>
+      <div class="topbar"><div class="topbar-left"><h1><span class="desktop-title">DESAFÍA TU SABER <em>Temporada 4</em></span><span class="mobile-wordmark">FRIKI<span class="brand-q">Q</span></span></h1></div><div class="topbar-actions"><button type="button" class="home-button portal-button" id="homeBtn" aria-label="Volver al selector de modos" title="Portal de regreso · Inicio" hidden><span class="portal-ring" aria-hidden="true"><span class="portal-house"></span></span></button><div class="progress-summary" aria-live="polite"><div><small id="summaryLevelLabel">Nivel</small><strong id="summaryLevel">1</strong></div><div><small>Total acumulado</small><strong class="summary-total" id="summaryPoints">0</strong></div></div></div></div>
 
       <section id="startScreen" class="screen start-screen active" aria-label="Modos de juego">
         <div class="home-board">
