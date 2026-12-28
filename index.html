@@ -205,6 +205,71 @@
 .clock-indicator.clock-urgent strong { color:#df006b; }
 .clock-bonus { color:#087a47; margin-left:3px; font-size:11px; font-weight:900; }
 @media(max-width:760px){#gameScreen .round .clock-indicator strong{font-size:21px;}#gameScreen .round .clock-indicator{font-size:11px;}}
+
+/* Selector arcade: un modo principal y tarjetas modulares para los desafíos. */
+.start-screen { min-height:0; padding:7px 0 25px; }
+.start-screen.active { display:block; }
+.home-board { width:100%; max-width:790px; margin:0 auto; }
+.home-intro { margin:8px 0 24px; }
+.home-intro h1 { font:clamp(35px,5.5vw,68px)/.98 'Anton',Impact,sans-serif; margin:0 0 9px; letter-spacing:-.7px; transform:skewX(-5deg); transform-origin:left center; }
+.home-intro h1 span { color:#df006b; }
+.home-intro p { margin:0; font-size:14px; color:#5d5b55; font-weight:800; }
+.mode-heading { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:0 0 10px; }
+.mode-heading h2 { font:20px/1 'Anton',Impact,sans-serif; letter-spacing:.2px; margin:0; }
+.mode-heading > span { color:#df006b; font-size:15px; letter-spacing:2px; }
+.mode-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:14px; }
+.mode-card { appearance:none; isolation:isolate; position:relative; overflow:hidden; width:100%; min-width:0; min-height:136px; border:2px solid var(--ink); border-radius:17px; box-shadow:4px 4px 0 var(--ink); display:flex; flex-direction:column; text-align:left; align-items:stretch; gap:7px; padding:15px; color:var(--ink); background:white; font:inherit; cursor:pointer; transition:transform .15s,box-shadow .15s; }
+.mode-card::after { content:""; position:absolute; z-index:-1; right:-10px; bottom:-16px; width:110px; height:95px; background:radial-gradient(circle,currentColor 1.1px,transparent 1.8px) 0 0/7px 7px; opacity:.10; transform:rotate(-12deg); pointer-events:none; mask-image:linear-gradient(135deg,transparent 5%,black); }
+.mode-card:not(:disabled):hover { transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink); }
+.mode-card:not(:disabled):active { transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink); }
+.mode-card:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+.mode-card strong { display:block; font:clamp(18px,2.4vw,27px)/1.04 'Anton',Impact,sans-serif; letter-spacing:.1px; overflow-wrap:anywhere; }
+.mode-card .mode-description { display:block; font-size:13px; font-weight:700; line-height:1.35; overflow-wrap:anywhere; opacity:.9; }
+.mode-top { display:flex; align-items:center; justify-content:space-between; min-width:0; gap:5px; }
+.mode-icon { width:43px; height:43px; display:grid; place-items:center; flex:none; border:1.5px solid var(--ink); border-radius:12px; font-size:25px; background:#fff; box-shadow:2px 2px 0 var(--ink); }
+.mode-arrow { font-size:23px; line-height:1; font-weight:900; opacity:.9; }
+.mode-classic { flex-direction:row; align-items:center; min-height:98px; gap:15px; padding:16px; background:var(--yellow); }
+.mode-classic .mode-icon { width:58px; height:58px; font-size:32px; border-radius:14px; transform:rotate(-5deg); }
+.classic-copy { flex:1; min-width:0; }
+.mode-classic strong { font-size:clamp(29px,4.7vw,42px); line-height:1; }
+.classic-copy > span { display:block; font-size:13px; font-weight:800; margin-top:5px; overflow-wrap:anywhere; }
+.mode-go { display:grid; place-items:center; flex:none; width:43px; height:43px; background:var(--ink); color:var(--yellow); border-radius:50%; font-size:21px; }
+.mode-multiverse { background:#e4dcff; }
+.mode-multiverse .mode-icon { background:#ae96ff; }
+.mode-survival { background:#202028; color:white; box-shadow:4px 4px 0 #df006b; }
+.mode-survival .mode-icon { background:#ff7eb8; }
+.mode-survival:not(:disabled):hover { box-shadow:6px 6px 0 #df006b; }
+.mode-survival:not(:disabled):active { box-shadow:2px 2px 0 #df006b; }
+.mode-clock { background:#ffb6d5; }
+.mode-clock .mode-icon { background:#ffd84d; }
+.mode-daily { background:white; }
+.mode-daily .mode-icon { background:#b8f0d7; }
+.daily-run { font-size:11px; font-weight:800; text-align:right; color:#794000; line-height:1.2; overflow-wrap:anywhere; }
+.daily-action { font-size:10px; font-weight:900; color:#136b43; margin-top:auto; }
+.mode-daily:disabled { cursor:default; background:#e2f5e9; box-shadow:3px 3px 0 #82b49a; }
+@media(max-width:760px){
+  .home-intro { margin:5px 0 19px; }
+  .home-intro h1 { font-size:clamp(34px,9vw,49px); }
+  .home-intro p { font-size:12px; }
+  .mode-heading h2 { font-size:18px; }
+  .mode-grid { gap:11px; margin-top:12px; }
+  .mode-card { padding:11px; border-radius:14px; min-height:132px; gap:6px; box-shadow:3px 3px 0 var(--ink); }
+  .mode-card strong { font-size:clamp(16px,4.65vw,23px); }
+  .mode-card .mode-description { font-size:12px; }
+  .mode-icon { width:37px; height:37px; font-size:22px; border-radius:10px; }
+  .mode-arrow { font-size:19px; }
+  .mode-classic { min-height:84px; gap:10px; padding:12px; }
+  .mode-classic .mode-icon { width:47px; height:47px; font-size:26px; }
+  .mode-classic strong { font-size:clamp(25px,7vw,31px); }
+  .classic-copy > span { font-size:12px; margin-top:4px; }
+  .mode-go { width:34px; height:34px; font-size:16px; }
+  .mode-survival { box-shadow:3px 3px 0 #df006b; }
+  .daily-run { font-size:10px; }
+  .shell:has(#startScreen.active) .score-panel { display:none; }
+  main:has(#startScreen.active) { padding-bottom:calc(82px + env(safe-area-inset-bottom,0px)); }
+}
+@media(max-width:340px){.mode-grid{gap:9px;}.mode-card{padding:9px;}.mode-card strong{font-size:15px;}.mode-classic strong{font-size:25px;}.daily-run{font-size:9px;}}
+@media(prefers-reduced-motion:reduce){.mode-card{transition:none;}}
 </style>
 </head>
 <body>
@@ -225,10 +290,38 @@
     <main>
       <div class="topbar"><h1><span class="desktop-title">DESAFÍA TU SABER <em>Temporada 4</em></span><span class="mobile-wordmark">FRIKI<span class="brand-q">Q</span></span></h1><div class="progress-summary" aria-live="polite"><div><small id="summaryLevelLabel">Nivel</small><strong id="summaryLevel">1</strong></div><div><small>Total acumulado</small><strong class="summary-total" id="summaryPoints">0</strong></div></div></div>
 
-      <section id="startScreen" class="screen start-screen active">
-        <div class="hero"><div class="hero-badge">NUEVA PARTIDA</div><h1>¿QUÉ TAN<br><span>FRIKI</span> ERES?</h1><p>10 preguntas. 10 categorías. 500 preguntas en total. Demuestra cuánto sabes y supera tu mejor récord.</p><button class="start-btn" id="startBtn">DEMOSTRAR LO QUE SABES</button><button class="multiverse-btn" id="multiverseBtn">🌈 MULTIVERSO · UNA DE CADA CATEGORÍA</button><button class="multiverse-btn survival-btn" id="survivalBtn">💀 SUPERVIVENCIA · TRES VIDAS</button><button class="multiverse-btn clock-btn" id="clockBtn">⚡ CONTRARRELOJ · 60 SEGUNDOS</button><div class="daily-card"><div class="daily-card-head"><h2>🌟 RETO DIARIO</h2><div class="achievement-summary">🔥 <span id="dailyStreak">Racha: 0 días</span></div></div><p class="daily-status" id="dailyStatus">10 preguntas nuevas para hoy. Completa el reto y gana +250 puntos.</p><button class="daily-btn" id="dailyBtn">JUGAR RETO DE HOY</button></div></div>
+      <section id="startScreen" class="screen start-screen active" aria-label="Modos de juego">
+        <div class="home-board">
+          <div class="home-intro">
+            <h1>¿QUÉ TAN <span>FRIKI</span> ERES?</h1>
+            <p id="homeStats">500 preguntas · 10 universos</p>
+          </div>
+          <div class="mode-heading"><h2>ELIGE TU MODO</h2><span aria-hidden="true">✦ ✦ ✦</span></div>
+          <button type="button" class="mode-card mode-classic" id="startBtn">
+            <span class="mode-icon" aria-hidden="true">🎮</span>
+            <span class="classic-copy"><strong>CLÁSICO</strong><span id="classicModeDesc">10 preguntas · Supera tu récord</span></span>
+            <span class="mode-go" aria-hidden="true">▶</span>
+          </button>
+          <div class="mode-grid">
+            <button type="button" class="mode-card mode-multiverse" id="multiverseBtn">
+              <span class="mode-top"><span class="mode-icon" aria-hidden="true">🌌</span><span class="mode-arrow" aria-hidden="true">↗</span></span>
+              <strong>MULTIVERSO</strong><span class="mode-description">Una pregunta de cada categoría.</span>
+            </button>
+            <button type="button" class="mode-card mode-survival" id="survivalBtn">
+              <span class="mode-top"><span class="mode-icon" aria-hidden="true">💀</span><span class="mode-arrow" aria-hidden="true">↗</span></span>
+              <strong>SUPERVIVENCIA</strong><span class="mode-description">3 vidas. ¿Hasta dónde llegas?</span>
+            </button>
+            <button type="button" class="mode-card mode-clock" id="clockBtn">
+              <span class="mode-top"><span class="mode-icon" aria-hidden="true">⚡</span><span class="mode-arrow" aria-hidden="true">↗</span></span>
+              <strong>CONTRARRELOJ</strong><span class="mode-description">60 segundos. ¡A toda máquina!</span>
+            </button>
+            <button type="button" class="mode-card mode-daily" id="dailyBtn">
+              <span class="mode-top"><span class="mode-icon" aria-hidden="true">🌟</span><span class="daily-run" id="dailyStreak">Racha: 0 días</span></span>
+              <strong>RETO DIARIO</strong><span class="mode-description" id="dailyStatus">10 preguntas · +250 puntos</span><span class="daily-action" id="dailyAction">JUGAR HOY →</span>
+            </button>
+          </div>
+        </div>
       </section>
-
       <section id="categoriesScreen" class="screen categories-screen">
         <div class="categories-title"><div><h2>CATEGORÍAS</h2><p>Explora tus mundos friki y consulta tu precisión.</p></div></div>
         <div id="categoryCards" class="category-cards"></div>
@@ -352,11 +445,13 @@ function levelInfo(){const level=Math.floor(profile.xp/1000)+1,base=(level-1)*10
 function persist(){if(adminPreview)return true;try{localStorage.setItem('frikiq-preview-v1-profile',JSON.stringify(profile));return true;}catch(error){console.warn('No se pudo guardar el progreso localmente.',error);return false;}}
 function dateKey(date=new Date()){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;}
 function previousDateKey(key){const date=new Date(`${key}T12:00:00`);date.setDate(date.getDate()-1);return dateKey(date);}
-function renderDaily(){const today=dateKey(),done=profile.daily.completed.includes(today);$('#dailyStreak').textContent=`Racha: ${profile.daily.streak} ${profile.daily.streak===1?'día':'días'}`;$('#dailyStatus').textContent=done?'Reto de hoy completado. ¡Vuelve mañana para mantener tu racha!':'10 preguntas para hoy. Completa el reto y gana +250 puntos de bonus.';$('#dailyBtn').disabled=done;$('#dailyBtn').textContent=done?'RETO COMPLETADO ✓':'JUGAR RETO DE HOY';}
+function renderDaily(){const today=dateKey(),done=profile.daily.completed.includes(today);$('#dailyStreak').textContent=`🔥 ${profile.daily.streak} ${profile.daily.streak===1?'día':'días'}`;$('#dailyStatus').textContent=done?'¡Vuelve mañana para otra misión!':'10 preguntas · +250 puntos';$('#dailyBtn').disabled=done;$('#dailyAction').textContent=done?'COMPLETADO ✓':'JUGAR HOY →';}
 function renderAchievements(){const unlocked=profile.achievements,rarities={comun:'Común',rara:'Rara',epica:'Épica',legendaria:'Legendaria'};$('#achievementCount').textContent=achievements.filter(a=>unlocked.includes(a.id)).length+'/'+achievements.length;$('#achievementGrid').innerHTML=achievements.map(a=>{const earned=unlocked.includes(a.id),hidden=a.secret&&!earned,rarity=a.rarity||'comun';return `<article class="achievement-card${earned?' unlocked':''}${a.secret?' secret':''}"><div class="badge">${earned?a.icon:hidden?'❔':'🔒'}</div><h3>${hidden?'Logro secreto':a.name}</h3><p>${hidden?'Sigue jugando para descubrirlo.':a.description}</p><small class="rarity ${hidden?'':rarity}">${hidden?'Secreto':rarities[rarity]}</small><small class="unlock-state">${earned?'DESBLOQUEADO':'POR DESBLOQUEAR'}</small></article>`}).join('');}
 function checkAchievements(){const newly=[];achievements.forEach(a=>{if(!profile.achievements.includes(a.id)&&a.test()){profile.achievements.push(a.id);newly.push(a);}});newly.forEach(a=>toast(`¡Logro desbloqueado! ${a.icon} ${a.name}`));renderAchievements();return newly;}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function buildCatGrid(){
+  $('#homeStats').textContent=questions.length.toLocaleString('es-ES')+' preguntas · '+Object.keys(categories).length+' universos';
+  $('#classicModeDesc').textContent='10 preguntas · '+(selectedCategory?categories[selectedCategory].name:'Supera tu récord');
   $('#catGrid').innerHTML=Object.entries(categories).map(([k,v])=>{const stats=profile.categories[k]||{answered:0,correct:0};return `<button class="cat${selectedCategory===k?' active':''}" data-cat="${k}"><div class="cat-icon" style="background:${v.color}">${v.icon}</div><div><div class="cat-name">${v.name}</div><div class="cat-score">${stats.correct||0}/${stats.answered||0} aciertos</div></div></button>`}).join('');
   document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{selectedCategory=selectedCategory===b.dataset.cat?null:b.dataset.cat;buildCatGrid();toast(selectedCategory?`Partida: ${categories[selectedCategory].name}`:'Partida: todas las categorías');});
 }
