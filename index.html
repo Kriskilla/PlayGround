@@ -363,6 +363,12 @@ body.exit-open { overflow:hidden; }
 .portal-house{position:relative;z-index:2;width:13px;height:13px;margin-top:-3px;background:#fff7d5;clip-path:polygon(50% 0,100% 42%,86% 42%,86% 100%,14% 100%,14% 42%,0 42%);filter:drop-shadow(0 0 2px #fff);display:block;}
 .portal-house::after{content:"";position:absolute;left:40%;bottom:0;width:25%;height:43%;background:#492667;border-radius:1px 1px 0 0;}
 .portal-button:hover .portal-ring{filter:brightness(1.25);transform:scale(1.05);}
+.modal-actions .result-home{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;padding-inline:12px;}
+.result-portal{display:grid;place-items:center;flex:0 0 29px;width:29px;height:29px;border-radius:8px;background:#12101f;box-shadow:1px 1px 0 #df006b;}
+.result-portal .portal-ring{width:22px;height:25px;}
+.result-portal .portal-house{width:10px;height:10px;}
+.result-home:hover .portal-ring{filter:brightness(1.25);}
+
 body.daily-countdown-open{overflow:hidden;}
 #dailyCountdownModal{padding:12px;}
 .daily-countdown-card{width:min(440px,100%);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;padding:clamp(18px,4vw,27px);}
@@ -550,7 +556,7 @@ body.daily-countdown-open{overflow:hidden;}
   </div>
 
   <div class="modal" id="duelJokerModal" role="dialog" aria-modal="true" aria-labelledby="duelJokerTitle"><div class="modal-card"><div class="hero-badge">AS BAJO LA MANGA</div><h2 id="duelJokerTitle">Usar comodín</h2><p class="modal-copy" id="duelJokerCopy"></p><div class="modal-actions"><button type="button" id="duelJokerCancel">Cancelar</button><button type="button" class="primary" id="duelJokerAccept">Usar comodín</button></div></div></div>
-  <div class="modal" id="duelEndModal" role="dialog" aria-modal="true" aria-labelledby="duelEndTitle"><div class="modal-card duel-end-card"><div class="hero-badge">⚔️ FIN DEL DUELO</div><h2 id="duelEndTitle">¡Tenemos campeón!</h2><div id="duelEndScores" class="duel-end-scores"></div><p id="duelEndDetails" class="modal-copy"></p><div class="modal-actions"><button type="button" id="duelEndHome">🌀 Inicio</button><button type="button" class="primary" id="duelRematch">¡Revancha!</button></div></div></div>
+  <div class="modal" id="duelEndModal" role="dialog" aria-modal="true" aria-labelledby="duelEndTitle"><div class="modal-card duel-end-card"><div class="hero-badge">⚔️ FIN DEL DUELO</div><h2 id="duelEndTitle">¡Tenemos campeón!</h2><div id="duelEndScores" class="duel-end-scores"></div><p id="duelEndDetails" class="modal-copy"></p><div class="modal-actions"><button type="button" id="duelEndHome" class="result-home"><span class="result-portal" aria-hidden="true"><span class="portal-ring"><span class="portal-house"></span></span></span><span>Inicio</span></button><button type="button" class="primary" id="duelRematch">¡Revancha!</button></div></div></div>
 
   <div class="modal" id="dailyCountdownModal" role="dialog" aria-modal="true" aria-labelledby="dailyCountdownTitle" aria-describedby="dailyCountdownCopy">
     <div class="modal-card daily-countdown-card">
@@ -570,7 +576,7 @@ body.daily-countdown-open{overflow:hidden;}
       <div class="modal-actions"><button type="button" class="primary" id="keepPlaying">Seguir jugando</button><button type="button" id="confirmExit">Abandonar</button></div>
     </div>
   </div>
-  <div class="modal" id="modal"><div class="modal-card"><div class="hero-badge" id="endBadge">PARTIDA FINALIZADA · PROGRESO GUARDADO</div><h2 id="endTitle">¡Buen trabajo!</h2><div class="big-score" id="finalScore">0</div><p id="endText">puntos conseguidos</p><details class="round-breakdown"><summary>Ver puntos por ronda</summary><div class="round-points" id="roundPoints"></div></details><div class="modal-actions"><button id="endHomeBtn">🌀 Inicio</button><button class="primary" id="restartBtn">Otra partida</button></div></div></div>
+  <div class="modal" id="modal"><div class="modal-card"><div class="hero-badge" id="endBadge">PARTIDA FINALIZADA · PROGRESO GUARDADO</div><h2 id="endTitle">¡Buen trabajo!</h2><div class="big-score" id="finalScore">0</div><p id="endText">puntos conseguidos</p><details class="round-breakdown"><summary>Ver puntos por ronda</summary><div class="round-points" id="roundPoints"></div></details><div class="modal-actions"><button id="endHomeBtn" class="result-home"><span class="result-portal" aria-hidden="true"><span class="portal-ring"><span class="portal-house"></span></span></span><span>Inicio</span></button><button class="primary" id="restartBtn">Otra partida</button></div></div></div>
 
 <script src="questions.js"></script>
 <script src="questions-v3.js"></script>
